@@ -259,3 +259,13 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
    bloc pour vérifier les derniers changements d'IA (couverture face aux boucliers, enchaînement, attente).
 3. Pas d'éleveur tant que KrazyKeel n'arrive pas au contact (≈ 180 XP par combat contre ≈ 690 en solo).
 4. Hors quota : 10 tickets d'équipe ; tournois (inscription quotidienne, *à vérifier* : sans coût de combat).
+
+## Niveau 59 → 60 (krazyKlick, 2026-11-29)
+- Niveaux 54–59 passés, capital en vie (974 PV). Achats possibles ignorés à raison : Kiwi (55, −1 PT),
+  Goutte (56, soin : pas de place), Orange (58, composant : +25 sagesse, +25 résistance, +20 fréquence —
+  **à crafter si les ressources sont là**, 3 emplacements de composants libres).
+- **Niveau 60 : Libération (90 000 habs)**. Elle réduit de 40 % les effets de la cible (pas une suppression).
+  Remplace les **bottes** ou l'**étincelle** ; je recommande les bottes si le test bottes n'a pas montré de gain,
+  sinon l'étincelle (dégâts faibles, mais seule attaque sans ligne de vue : à garder si possible).
+- IA prête : `ai/lib/debuff.leek` — sur l'adversaire en début de tour si ≥ 80 dégâts rendus sur 2 tours ;
+  sur nous en fin de tour si ≥ 100 PV de poison évités.

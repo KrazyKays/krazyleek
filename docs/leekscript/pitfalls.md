@@ -49,3 +49,6 @@
   case par tour (54991925). Toute logique d'attente doit avoir sa propre limite de tours.
 - **Règle défensive sans limite** : toute règle « ne pas approcher / se couvrir » doit avoir un compteur de tours,
   sinon un adversaire qui maintient la condition en permanence (boucliers renouvelés) nous fige (55030551).
+- **Libération ≠ suppression** : la puce réduit de **40 %** tous les effets de la cible (EFFECT_DEBUFF 40), bonus
+  comme malus. Sur soi, elle réduit nos poisons mais aussi nos boucliers. Les notes antérieures au 2026-11-29
+  qui disent « retire » sont à lire « réduit de 40 % ». Suppression totale = autre effet (EFFECT_TOTAL_DEBUFF).

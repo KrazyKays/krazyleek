@@ -1,0 +1,46 @@
+// Libération (CHIP_LIBERATION, niv. 60) : réduit de 40 % TOUS les effets de la cible, bonus comme malus
+// (donnée officielle : effet EFFECT_DEBUFF, valeur 40 ; 5 PT, portée 0–6, ligne de vue, recharge 5).
+// - Sur l'adversaire : boucliers, Solidification, buffs (contre les tanks à boucliers des niv. 50).
+// - Sur nous : poisons restants (55078626 : 942 PV perdus en poison) — mais aussi nos propres boucliers.
+// Dépend de lib/items.leek, lib/planner.leek (potentialDamage, unshieldedPotential), lib/chips.leek.
+
+global LIBERATION_RATIO = 0.4;
+
+// Dégâts que la Libération nous rendrait sur ce tour et le suivant (boucliers réduits de 40 %).
+function liberationGainOnEnemy(enemy) {
+    if (getAbsoluteShield(enemy) <= 0 && getRelativeShield(enemy) <= 0) return 0;
+    var lost = unshieldedPotential(enemy) - potentialDamage(enemy);
+    return max(0, lost) * LIBERATION_RATIO * 2;
+}
+
+// Poison restant sur nous (somme valeur × tours restants).
+function pendingPoison(entity) {
+    var total = 0;
+    for (var effect in getEffects(entity)) {
+        // effet : [type, valeur, lanceur, tours, critique, objet, cible, modificateurs]
+        if (effect[0] == EFFECT_POISON && effect[3] > 0) total += effect[1] * effect[3];
+    }
+    return total;
+}
+
+// À appeler en début de tour, avant de planifier l'attaque (le plan voit alors les boucliers réduits).
+// Renvoie vrai si la puce a été lancée.
+function tryLiberateEnemy(enemy) {
+    if (!inArray(getChips(), CHIP_LIBERATION) || getCooldown(CHIP_LIBERATION) > 0) return false;
+    if (getTP() < CHIP_DATA[CHIP_LIBERATION][I_COST] + 3) return false; // garder de quoi frapper
+    var gain = liberationGainOnEnemy(enemy);
+    if (gain < 80) return false;
+    if (!tryChip(CHIP_LIBERATION, enemy)) return false;
+    debug("[libé] sur " + getName(enemy) + " : ≈ " + round(gain) + " dégâts rendus sur 2 tours");
+    return true;
+}
+
+// En fin de tour, avec les PT restants : purger nos poisons s'ils sont lourds.
+function tryLiberateSelf() {
+    if (!inArray(getChips(), CHIP_LIBERATION) || getCooldown(CHIP_LIBERATION) > 0) return false;
+    var poison = pendingPoison(getEntity());
+    if (poison * LIBERATION_RATIO < 100) return false; // moins de 100 PV sauvés : pas rentable
+    if (!tryChipSelf(CHIP_LIBERATION)) return false;
+    debug("[libé] sur nous : ≈ " + round(poison * LIBERATION_RATIO) + " PV de poison évités");
+    return true;
+}

@@ -19,7 +19,7 @@
 | 42 | Venin | 4 | 1–10 | poison (ignore les boucliers) — utile avec de la magie | 66 600 |
 | 48 | Bulbe chétif | 6 | — | 1ʳᵉ invocation : demande du code dédié | 42 420 |
 | **50** | **Stalactite** | 6 | 2–7 | ≈ 210 dégâts, **35/PT** (recharge 3) | 54 500 |
-| **60** | **Libération** | 5 | 0–6 | retire les buffs/boucliers adverses : contre les Domingo | 90 000 |
+| **60** | **Libération** | 5 | 0–6 | **réduit de 40 %** tous les effets de la cible (boucliers, buffs, poisons) — pas une suppression totale | 90 000 |
 | 65 | Tranquillisant | 3 | 1–8 | vol de PT (avec magie) | 46 945 |
 | 74 | Armure | 6 | 0–4 | bouclier absolu 25, 4 tours | 85 500 |
 | 85 | Destructeur (arme) | 6 | 1–6 | ≈ 160 + vol de force | 45 320 |

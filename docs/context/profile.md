@@ -13,7 +13,7 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 53
+### krazyKlick — niveau 59
 
 Stats au niveau 51 (après restat, 2026-11-28) :
 
@@ -23,7 +23,8 @@ Stats au niveau 51 (après restat, 2026-11-28) :
 
 - Capital (300, niveau 51, restat le 2026-11-28) : force 100 (+200), PT 30 (11ᵉ), PM 60 (4ᵉ + 5ᵉ), vie 110 (+440)
 - Niveau 52 (2026-11-28) : +5 capital en vie (fait, 813 PV)
-- Niveau 53 (2026-11-28) : +5 capital → conseillé en vie (+20 PV → ≈ 836)
+- Niveau 53 (2026-11-28) : +5 capital en vie
+- Niveaux 54–59 (2026-11-29) : capital en vie → **974 PV**. Niv. 60 : acheter la Libération (code prêt : `ai/lib/debuff.leek`)
 - Bottes en cuir à la place du bulbe chétif depuis le 2026-11-28 (test contre les kiteurs)
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, mitraillette

@@ -65,11 +65,11 @@ function recordTurn(dealtDamage) {
     }
 }
 
-// Coincé dans une boucle : 3 tours sans dégâts et retour sur une case d'il y a 2 tours
+// Coincé dans une boucle : 2 tours sans dégâts (3 avant le 2026-11-29) et retour sur une case d'il y a 2 tours
 // (combat 54979521 : 56 tours d'allers-retours 257 ↔ 327 à 7 cases, nul à 4 PV près).
 function isStuck() {
     var n = count(POS_HISTORY);
-    if (n < 4 || getTurn() - LAST_DAMAGE_TURN < 3) return false;
+    if (n < 4 || getTurn() - LAST_DAMAGE_TURN < 2) return false; // 2 tours (55085263 : figé 2 tours à 4 cases)
     return POS_HISTORY[n - 1] == POS_HISTORY[n - 3] || POS_HISTORY[n - 2] == POS_HISTORY[n - 4];
 }
 

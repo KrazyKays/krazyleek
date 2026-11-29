@@ -13,7 +13,7 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 60
+### krazyKlick — niveau 63
 
 Stats au niveau 51 (après restat, 2026-11-28) :
 
@@ -26,6 +26,7 @@ Stats au niveau 51 (après restat, 2026-11-28) :
 - Niveau 53 (2026-11-28) : +5 capital en vie
 - Niveaux 54–59 (2026-11-29) : capital en vie → **974 PV**. 
 - **Niveau 60 (2026-11-29)** : Libération achetée et équipée à la place des bottes ; 997 PV
+- Niveau 63 (2026-11-29) : 1 046 PV ; recommandé : fusil à pompe à la place de la mitraillette
 - Bottes en cuir à la place du bulbe chétif depuis le 2026-11-28 (test contre les kiteurs)
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, mitraillette

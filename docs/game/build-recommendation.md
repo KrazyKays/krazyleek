@@ -276,3 +276,12 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
   9 statuettes, 2 noix de coco, 1 aragonite, 1 pomme) ; Tranquillisant (65, entrave −50 % PT 1 tour : code
   d'entrave à écrire) ; Blindage (68, +25–30 PV max) ; Saut (70, téléportation : code à écrire).
   Maïs (63) : 2,28 M habs, invocation : non.
+
+## Niveau 68 (krazyKlick, 2026-11-29)
+- Capital : vie jusqu'à ~1 300 PV (1 181 aujourd'hui), **ensuite force** (1 point = +1 force : +0,3 % de dégâts ;
+  la vie redevient moins rentable au-delà).
+- Blindage (68, 89 740 habs, +25–30 PV max, 5 PT) : non prioritaire (pas de place, faible).
+- Composant Switch (66) : −100 PV, inutile pour nous. Limbani (62) : toujours à crafter si possible.
+- Les armes (laser, fusil) sont peu choisies : le planificateur préfère nos puces, meilleures en dégâts/PT
+  (Stalactite 35/PT, éclair 36/PT contre laser 27/PT, fusil 24/PT). Normal, pas un bug ; elles servent quand
+  les puces sont en recharge.

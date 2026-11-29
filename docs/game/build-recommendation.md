@@ -269,3 +269,10 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
   sinon l'étincelle (dégâts faibles, mais seule attaque sans ligne de vue : à garder si possible).
 - IA prête : `ai/lib/debuff.leek` — sur l'adversaire en début de tour si ≥ 80 dégâts rendus sur 2 tours ;
   sur nous en fin de tour si ≥ 100 PV de poison évités.
+
+## Niveau 60 → 70 (krazyKlick, 2026-11-29)
+- Libération équipée (bottes retirées). Capital : vie toujours (997 PV ; gain par point encore > force jusqu'à ~1 300).
+- À venir : **Limbani (62, composant : +30 PV, +40 force, +10 sagesse) → à crafter** (18 carottes, 2 feuilles,
+  9 statuettes, 2 noix de coco, 1 aragonite, 1 pomme) ; Tranquillisant (65, entrave −50 % PT 1 tour : code
+  d'entrave à écrire) ; Blindage (68, +25–30 PV max) ; Saut (70, téléportation : code à écrire).
+  Maïs (63) : 2,28 M habs, invocation : non.

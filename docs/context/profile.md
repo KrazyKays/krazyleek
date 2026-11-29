@@ -13,7 +13,7 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 59
+### krazyKlick — niveau 60
 
 Stats au niveau 51 (après restat, 2026-11-28) :
 
@@ -24,11 +24,12 @@ Stats au niveau 51 (après restat, 2026-11-28) :
 - Capital (300, niveau 51, restat le 2026-11-28) : force 100 (+200), PT 30 (11ᵉ), PM 60 (4ᵉ + 5ᵉ), vie 110 (+440)
 - Niveau 52 (2026-11-28) : +5 capital en vie (fait, 813 PV)
 - Niveau 53 (2026-11-28) : +5 capital en vie
-- Niveaux 54–59 (2026-11-29) : capital en vie → **974 PV**. Niv. 60 : acheter la Libération (code prêt : `ai/lib/debuff.leek`)
+- Niveaux 54–59 (2026-11-29) : capital en vie → **974 PV**. 
+- **Niveau 60 (2026-11-29)** : Libération achetée et équipée à la place des bottes ; 997 PV
 - Bottes en cuir à la place du bulbe chétif depuis le 2026-11-28 (test contre les kiteurs)
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, mitraillette
-- Puces (10/10) : éclair, flamme, **Stalactite** (à la place du caillou, niv. 50), rocher, protéines, motivation, étincelle, bouclier, Solidification, **bottes en cuir** (bulbe chétif retiré le 2026-11-28 ; casque retiré au niv. 48 ; bandage au niv. 46)
+- Puces (10/10) : éclair, flamme, **Stalactite** (à la place du caillou, niv. 50), rocher, protéines, motivation, étincelle, bouclier, Solidification, **Libération** (niv. 60, à la place des bottes ; bulbe retiré le 2026-11-28 ; casque retiré au niv. 48 ; bandage au niv. 46)
 - Composants (5/8) : ressort (+20 force, +40 agilité), pomme (+100 PV), RAM (+4 RAM), ventilateur (+40 fréquence),
   **CD** (+40 sagesse, crafté le 2026-11-28 → 4 % de vol de vie)
   Recettes possédées non craftées : noyau XN.a-56 (+4 cœurs),

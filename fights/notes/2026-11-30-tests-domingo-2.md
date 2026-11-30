@@ -16,3 +16,11 @@ Hypothèse non confirmée par le log (lignes `[move]` des T5–T9 à vérifier).
 
 Correction : `threatRange(entity, 0.5)` (lib/threat.leek) ne garde que les objets dont les dégâts/PT valent
 ≥ 50 % du meilleur objet de l'adversaire ; `holdOutsideReach` l'utilise à la place de `attackRange`.
+
+## Série 3 (après les corrections bouclier / attente) : 55121893, 55121894, 55121897 — 3 victoires
+| Combat | Dégâts infligés / subis | Tours | Remarque |
+|---|---|---|---|
+| 55121893 | 844 / 90 | 7 | saut T5 → Stalactite 190 ; adversaire jamais au contact |
+| 55121894 | 879 / 721 | 10 | T6 à 5 cases sans tir (pas de ligne de vue réelle a priori), saut T7 |
+| 55121897 | 783 / 507 | 8 | saut T5 + bouclier + éclair dès le tour d'approche |
+Plus d'allers-retours à longue distance. Le Saut sert dans les 3 combats, toujours au 1er tour de contact.

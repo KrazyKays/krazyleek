@@ -299,3 +299,11 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - Ressources partagées avec krazyKlick : garder **écrous et briques** pour la plaque de fer (+50 PV,
   +40 résistance → boucliers renforcés), il manque 19 briques et 14 écrous.
 - Noyau XN.a-56 : craftable, mais inutile (l'IA consomme < 30 % d'un cœur) → ne pas brûler le sable.
+
+## Plan de combats (révision 2026-11-30, KrazyKeel niv. 10 équipé mitraillette + ressort + glace)
+- Objectif principal : **krazyKlick niv. 100** (débloque le 3ᵉ poireau).
+- Répartition quotidienne (100 combats) : **≈ 20 solos KrazyKeel** (niveaux encore très bon marché ; viser
+  le niv. 20 pour la puce soin, puis 30–35 pour le bouclier), **≈ 80 solos krazyKlick**.
+- Quand KrazyKeel passe 25–30 : descendre à ≈ 10 combats/jour pour lui.
+- Éleveur : pas encore. Test de 5 combats quand KrazyKeel aura ≈ 30 (soin + plus de PV) ; garder le mode
+  seulement si l'XP de krazyKlick par combat dépasse ≈ 60 % de son XP en solo.

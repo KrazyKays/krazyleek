@@ -307,3 +307,12 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - Quand KrazyKeel passe 25–30 : descendre à ≈ 10 combats/jour pour lui.
 - Éleveur : pas encore. Test de 5 combats quand KrazyKeel aura ≈ 30 (soin + plus de PV) ; garder le mode
   seulement si l'XP de krazyKlick par combat dépasse ≈ 60 % de son XP en solo.
+
+## Niveau 70 (krazyKlick, 2026-11-30)
+- Capital : vie jusqu'à ~1 300 PV, puis force.
+- **Saut (70, 50 770 habs)** : téléportation 1–3 cases sans ligne de vue, +100 agilité 2 tours, 4 PT, recharge 3.
+  Réponse aux kiteurs (5 PM + 3 cases = 8 de portée de rapprochement). À la place de l'**étincelle**
+  (≈ 13 dégâts / 3 PT). **Code à écrire** dans `movement.leek` avant de l'équiper : sinon puce morte.
+- À venir : Armure (74, bouclier 25 sur 4 tours, 6 PT : non) ; Épée (75, corps à corps : non) ;
+  **Éboulement (77, 97 770 habs, ≈ 173 dégâts, 34,6/PT, portée 5–7) → remplace le rocher** ;
+  Kirabo (72, composant +100 PV +20 force +30 résistance : topaze manquante) ; Vaccin (80) : non.

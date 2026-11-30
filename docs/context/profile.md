@@ -42,11 +42,21 @@ Stats au niveau 51 (après restat, 2026-11-28) :
   Ancienne IA Python : [`ai/legacy/krazyklick_v0.py`](../../ai/legacy/krazyklick_v0.py)
 - Config cible : voir [`docs/game/build-recommendation.md`](../game/build-recommendation.md)
 
-### KrazyKeel — niveau 1 (créé le 2026-11-27, 10 000 habs)
-- Rôle visé : **soutien / tank** (soins + boucliers). Seulement 3 potions de restat → capital placé dès le départ
-  dans ce qui sert au build final (vie, sagesse, résistance), pas de build dégâts provisoire.
-- Capital : 50 (niv. 1) — voir `docs/game/build-recommendation.md` (« KrazyKeel »).
+### KrazyKeel — niveau 10 (créé le 2026-11-27, 10 000 habs)
+- Bilan au 2026-11-30 : 47 victoires, 2 défaites.
+- Stats : 447 PV, force 10, **sagesse 70**, agilité 0, résistance 0, fréquence 100, PT 10, PM 3, RAM 6, 1 cœur.
+- Rôle visé : **soutien / tank** (soins + boucliers). Capital mis en sagesse (et vie) : cohérent avec le build final.
+- Arme (1/2) : pistolet. Puces (5/6) : shock, caillou, bandage, casque, protéines. Composants (1/8) : pomme.
 - IA : même `ai/main.leek` (générique).
+
+## Inventaire (2026-11-30, capture)
+Ressources : écrous 26, briques 31, glaçons 30, cailloux 33, rochers 38, branches 26, sable 6, jus de poireau 5,
+eau de mer 7, plaques de métal 8, clés de 12 mm 7, lierre 4, feuilles 4, fleurs 4, carottes 7, noix de coco 3,
+pommes de pin 4, crâne 2, flocons 3, champignons 3, cônes 3, rose des sables 1.
+**Potions de restat : 3** (fioles arc-en-ciel).
+Craftable tout de suite : ressort, RAM, pomme, noyau XN.a-56 (sable tout juste suffisant).
+Manque : plaque de fer (−19 briques, −14 écrous), Orange (−4 feuilles, −2 carottes, −2 pommes),
+Morus (chair d'aubergine), Limbani (statuettes, aragonite, 16 carottes).
 
 ### 3ᵉ poireau
 - Impossible avant qu'un poireau atteigne le niveau 100.

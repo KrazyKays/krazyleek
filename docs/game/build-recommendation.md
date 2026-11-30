@@ -285,3 +285,17 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - Les armes (laser, fusil) sont peu choisies : le planificateur préfère nos puces, meilleures en dégâts/PT
   (Stalactite 35/PT, éclair 36/PT contre laser 27/PT, fusil 24/PT). Normal, pas un bug ; elles servent quand
   les puces sont en recharge.
+
+## Niveau 10 (KrazyKeel, 2026-11-30)
+- Capital déjà en sagesse (70) : on garde (soins du bandage, puis soin niv. 20) ; prochains points en **vie**.
+  Pas de restat.
+- **Mitraillette (niv. 8, 3 080 habs)** pas encore achetée : à prendre tout de suite (≈ 41 dégâts / 4 PT,
+  2ᵉ emplacement d'arme vide). Le pistolet peut rester en 2ᵉ arme.
+- 6ᵉ puce : **glace** (niv. 9, 1 830 habs, portée 8) en attendant le rocher (13) et la motivation (14).
+- **Ressort à crafter maintenant** (+20 force, +40 agilité : force 10 → 30 = +18 % de dégâts) :
+  1 caillou, 1 plaque de métal, 4 écrous, 1 rocher — tout est en stock.
+- Niv. 11 : composant **RAM** (+4 RAM) craftable (lierre, 4 écrous, 4 briques), mais à faire seulement quand
+  les 6 emplacements de puces seront pleins et qu'une puce utile attend (rocher 13, motivation 14).
+- Ressources partagées avec krazyKlick : garder **écrous et briques** pour la plaque de fer (+50 PV,
+  +40 résistance → boucliers renforcés), il manque 19 briques et 14 écrous.
+- Noyau XN.a-56 : craftable, mais inutile (l'IA consomme < 30 % d'un cœur) → ne pas brûler le sable.

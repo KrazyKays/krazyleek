@@ -55,3 +55,5 @@
 - **Menace et dégâts de portées différentes** : décider « il va frapper » avec la portée max (étincelle 10) puis
   estimer les dégâts avec la meilleure arme (fusil à pompe, portée 5) surestime la menace → boucliers gâchés à
   15 cases (55121641). Estimer avec les seuls objets qui atteignent la case (`enemyHitProfileAt`).
+- **Attente calée sur une puce faible** : attendre « hors de sa portée » en comptant l'étincelle (portée 10)
+  fige le poireau à 15 cases (55121737). La portée d'attente ne compte que les objets dangereux (`threatRange`).

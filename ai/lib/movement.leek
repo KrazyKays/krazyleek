@@ -109,11 +109,14 @@ function holdOutsideReach(target) {
     // 8 cases avec 11–13 PT inutilisés, en dérivant d'une case par tour, l'anti-boucle ne voyait rien).
     if (inTeamFight()) return false;
     if (HOLD_COUNT >= 2) return advanceUnderCover(target); // il ne vient pas : on y va, à couvert
-    if (attackRange(getEntity()) + getMP() <= attackRange(target)) return false;
+    // Portée de ses objets dangereux seulement (l'étincelle ne justifie pas d'attendre : 55121737).
+    var foeRange = threatRange(target, 0.5);
+    if (attackRange(getEntity()) + getMP() <= foeRange) return false;
     var targetCell = getCell(target);
+    var foeReach = getTotalMP(target) + foeRange;
     // Encore loin : on ne peut pas entrer dans sa portée ce tour → approche normale par le vrai chemin
     // (combat 54994330 : choix « à vol d'oiseau » à 16 cases, bloqué par les murs 2 tours de suite).
-    if (getCellDistance(getCell(), targetCell) > getTotalMP(target) + attackRange(target) + getMP()) return false;
+    if (getCellDistance(getCell(), targetCell) > foeReach + getMP()) return false;
     var best = null;
     var bestDist = 0;
     var closest = null; // case la plus proche sans contrainte de sécurité
@@ -124,7 +127,7 @@ function holdOutsideReach(target) {
             closest = entry[0];
             closestDist = d;
         }
-        if (enemyCanReach(target, entry[0])) continue;
+        if (getCellDistance(targetCell, entry[0]) <= foeReach) continue;
         if (best == null || d < bestDist) {
             best = entry[0];
             bestDist = d;

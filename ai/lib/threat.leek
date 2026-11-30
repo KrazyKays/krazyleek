@@ -86,6 +86,35 @@ function attackRange(entity) {
 }
 
 // L'adversaire peut-il frapper `cell` à son prochain tour (déplacement + portée) ?
+// Portée « dangereuse » : seulement les objets dont les dégâts/PT valent au moins `minRatio` du meilleur
+// objet de l'entité. Écarte l'étincelle (≈ 4 dégâts/PT, portée 10), qui faisait attendre krazyKlick à
+// 15 cases pendant 5 tours contre un adversaire dont les vraies armes portent à 5–7 (55121737).
+function threatRange(entity, minRatio) {
+    var best = 0;
+    for (var w in getWeapons(entity)) {
+        var wd = WEAPON_DATA[w];
+        if (wd != null && wd[I_DMG] > 0) best = max(best, wd[I_DMG] / wd[I_COST]);
+    }
+    for (var c in getChips(entity)) {
+        var cd = CHIP_DATA[c];
+        if (cd != null && cd[I_DMG] > 0) best = max(best, cd[I_DMG] / cd[I_COST]);
+    }
+    var range = 0;
+    for (var w in getWeapons(entity)) {
+        var wd = WEAPON_DATA[w];
+        if (wd != null && wd[I_DMG] > 0 && wd[I_DMG] / wd[I_COST] >= best * minRatio) {
+            range = max(range, wd[I_MAX] + areaRadius(wd[I_AREA]));
+        }
+    }
+    for (var c in getChips(entity)) {
+        var cd = CHIP_DATA[c];
+        if (cd != null && cd[I_DMG] > 0 && cd[I_DMG] / cd[I_COST] >= best * minRatio) {
+            range = max(range, cd[I_MAX] + areaRadius(cd[I_AREA]));
+        }
+    }
+    return range;
+}
+
 function enemyCanReach(enemy, cell) {
     return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + attackRange(enemy);
 }

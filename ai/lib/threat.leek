@@ -115,6 +115,19 @@ function threatRange(entity, minRatio) {
     return range;
 }
 
+// L'entité porte-t-elle un soin (puce ou arme) ? Attendre face à elle lui offre des soins gratuits.
+function hasHealing(entity) {
+    for (var c in getChips(entity)) {
+        var cd = CHIP_DATA[c];
+        if (cd != null && cd[I_HEAL] > 0) return true;
+    }
+    for (var w in getWeapons(entity)) {
+        var wd = WEAPON_DATA[w];
+        if (wd != null && wd[I_HEAL] > 0) return true;
+    }
+    return false;
+}
+
 function enemyCanReach(enemy, cell) {
     return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + attackRange(enemy);
 }

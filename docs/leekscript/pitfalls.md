@@ -57,3 +57,6 @@
   15 cases (55121641). Estimer avec les seuls objets qui atteignent la case (`enemyHitProfileAt`).
 - **Attente calée sur une puce faible** : attendre « hors de sa portée » en comptant l'étincelle (portée 10)
   fige le poireau à 15 cases (55121737). La portée d'attente ne compte que les objets dangereux (`threatRange`).
+- **Boucliers avant le déplacement** : lancer un plan « boucliers seuls » puis décider de reculer hors de portée
+  gâche 8 PT (55121980). Se placer d'abord, protéger ensuite depuis la case finale.
+- **Attendre un soigneur** : chaque tour d'attente lui rend des PV (55121979 : +256). Pas d'attente s'il est blessé.

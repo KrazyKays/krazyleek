@@ -109,6 +109,9 @@ function holdOutsideReach(target) {
     // 8 cases avec 11–13 PT inutilisés, en dérivant d'une case par tour, l'anti-boucle ne voyait rien).
     if (inTeamFight()) return false;
     if (HOLD_COUNT >= 2) return advanceUnderCover(target); // il ne vient pas : on y va, à couvert
+    // Soigneur blessé : chaque tour d'attente lui rend des PV (55121979 : 2 tours d'attente à 16 cases,
+    // +256 PV pour l'adversaire). On garde l'initiative.
+    if (hasHealing(target) && getLife(target) < getTotalLife(target) * 0.8) return false;
     // Portée de ses objets dangereux seulement (l'étincelle ne justifie pas d'attendre : 55121737).
     var foeRange = threatRange(target, 0.5);
     if (attackRange(getEntity()) + getMP() <= foeRange) return false;

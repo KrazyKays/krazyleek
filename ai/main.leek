@@ -38,6 +38,11 @@ if (target != null) {
         }
     }
 
+    // Plan purement défensif (boucliers sans dégâts) : se placer d'abord ; les boucliers seront lancés en fin
+    // de tour depuis la case finale (useLeftoverSupport), seulement si l'adversaire peut nous y frapper
+    // (55121980 : Solidification + bouclier lancés, puis attente hors de portée à 17 cases → 8 PT perdus).
+    if (attack != null && attack[2][1] <= 0 && attackTarget == target) attack = null;
+
     // Gros bouclier adverse sur le point d'expirer : se mettre à l'abri au lieu de taper dans le vide.
     var waiting = attack != null && attackTarget == target && shouldWaitOutShield(target, attack[2][1]);
     if (waiting) {

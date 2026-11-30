@@ -63,3 +63,5 @@
 - **Salve adverse = un seul objet** : estimer ses dégâts avec son meilleur objet seul sous-estime un build
   multi-puces (571 en un tour, 55122115) → boucliers jamais rentables. Compter la salve complète (glouton).
 - **Différer un plan défensif** n'a de sens que si on peut sortir de sa portée (`canEscape`), sinon boucliers d'abord.
+- **Définitions de portée incohérentes** : « peut-on fuir ? » (portée max) et « faut-il attendre ? » (portée dangereuse)
+  doivent utiliser la même mesure, sinon boucliers lancés puis recul (55122139). Voir `enemyThreatReaches`.

@@ -163,23 +163,20 @@ function enemyHitProfile(enemy) {
 // la rafale du fusil à pompe (portée 5) → Solidification + bouclier lancés à 15 cases (55121641, 55121627).
 function enemyHitProfileAt(enemy, cell) {
     var dist = cell == null ? 0 : getCellDistance(getCell(enemy), cell);
-    var mp = getTotalMP(enemy);
+    var mp = getTotalMP(enemy) + jumpReach(enemy); // le saut adverse allonge sa portée (Casipery, 55122115)
     var tp = getTotalTP(enemy);
-    var strength = getStrength(enemy);
-    var bestTotal = 0;
-    var best = [0, 0];
+    var mult = 1 + getStrength(enemy) / 100;
+    // Objets qui atteignent la case : [dégâts par PT, coût, utilisations max, coups par utilisation, dégâts par coup].
+    // Avant : un seul objet (le meilleur) était compté ; un build multi-puces (flamme + rocher + Stalactite,
+    // 571 dégâts en un tour) était sous-estimé de moitié → boucliers jamais lancés.
+    var items = [];
     for (var w in getWeapons(enemy)) {
         var wd = WEAPON_DATA[w];
         if (wd == null || wd[I_DMG] <= 0) continue;
         if (dist > mp + wd[I_MAX] + areaRadius(wd[I_AREA])) continue;
         var uses = floor(tp / wd[I_COST]);
         if (wd[I_USES] > 0) uses = min(uses, wd[I_USES]);
-        var hits = uses * max(1, wd[I_HITS]);
-        var perHit = wd[I_DMG] / max(1, wd[I_HITS]) * (1 + strength / 100);
-        if (hits * perHit > bestTotal) {
-            bestTotal = hits * perHit;
-            best = [hits, perHit];
-        }
+        push(items, [wd[I_DMG] / wd[I_COST], wd[I_COST], uses, max(1, wd[I_HITS]), wd[I_DMG] / max(1, wd[I_HITS]) * mult]);
     }
     for (var c in getChips(enemy)) {
         var cd = CHIP_DATA[c];
@@ -188,14 +185,27 @@ function enemyHitProfileAt(enemy, cell) {
         var uses = floor(tp / cd[I_COST]);
         if (cd[I_CD] > 0) uses = min(uses, 1);
         if (cd[I_USES] > 0) uses = min(uses, cd[I_USES]);
-        var hits = uses * max(1, cd[I_HITS]);
-        var perHit = cd[I_DMG] / max(1, cd[I_HITS]) * (1 + strength / 100);
-        if (hits * perHit > bestTotal) {
-            bestTotal = hits * perHit;
-            best = [hits, perHit];
-        }
+        push(items, [cd[I_DMG] / cd[I_COST], cd[I_COST], uses, max(1, cd[I_HITS]), cd[I_DMG] / max(1, cd[I_HITS]) * mult]);
     }
-    return best;
+    // Glouton par dégâts/PT (≤ 10 objets, quelques itérations) : approximation de sa salve d'un tour.
+    var hits = 0;
+    var total = 0;
+    var left = tp;
+    var guard = 0;
+    while (left > 0 && guard < 20) {
+        guard++;
+        var bestIdx = -1;
+        for (var i = 0; i < count(items); i++) {
+            if (items[i][2] <= 0 || items[i][1] > left) continue;
+            if (bestIdx < 0 || items[i][0] > items[bestIdx][0]) bestIdx = i;
+        }
+        if (bestIdx < 0) break;
+        left -= items[bestIdx][1];
+        items[bestIdx][2]--;
+        hits += items[bestIdx][3];
+        total += items[bestIdx][3] * items[bestIdx][4];
+    }
+    return hits == 0 ? [0, 0] : [hits, total / hits];
 }
 
 function estimatedEnemyHits(enemy) {

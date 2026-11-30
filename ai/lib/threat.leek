@@ -128,8 +128,19 @@ function hasHealing(entity) {
     return false;
 }
 
+// Portée supplémentaire offerte par une téléportation disponible (Saut 3, Téléportation 12).
+function jumpReach(entity) {
+    var bonus = 0;
+    for (var chip in [CHIP_JUMP, CHIP_TELEPORTATION]) {
+        if (inArray(getChips(entity), chip) && getCooldown(chip, entity) == 0) {
+            bonus = max(bonus, CHIP_DATA[chip][I_MAX]);
+        }
+    }
+    return bonus;
+}
+
 function enemyCanReach(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + attackRange(enemy);
+    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + jumpReach(enemy) + attackRange(enemy);
 }
 
 // L'adversaire va-t-il probablement nous frapper à son prochain tour ? Plus strict que
@@ -137,7 +148,7 @@ function enemyCanReach(enemy, cell) {
 // souvent. Sert à déclencher les boucliers au bon moment (combat 54967129 : boucliers lancés
 // à 15 cases au tour 4, expirés au contact au tour 6, défaite à 30 PV près).
 function enemyLikelyAttacks(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + attackRange(enemy) - 2;
+    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + jumpReach(enemy) + attackRange(enemy) - 2;
 }
 
 // Le combat commence-t-il d'ici un tour ? (pour les buffs de plusieurs tours, ex. motivation)

@@ -60,3 +60,6 @@
 - **Boucliers avant le déplacement** : lancer un plan « boucliers seuls » puis décider de reculer hors de portée
   gâche 8 PT (55121980). Se placer d'abord, protéger ensuite depuis la case finale.
 - **Attendre un soigneur** : chaque tour d'attente lui rend des PV (55121979 : +256). Pas d'attente s'il est blessé.
+- **Salve adverse = un seul objet** : estimer ses dégâts avec son meilleur objet seul sous-estime un build
+  multi-puces (571 en un tour, 55122115) → boucliers jamais rentables. Compter la salve complète (glouton).
+- **Différer un plan défensif** n'a de sens que si on peut sortir de sa portée (`canEscape`), sinon boucliers d'abord.

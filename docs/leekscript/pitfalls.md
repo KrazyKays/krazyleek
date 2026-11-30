@@ -52,3 +52,6 @@
 - **Libération ≠ suppression** : la puce réduit de **40 %** tous les effets de la cible (EFFECT_DEBUFF 40), bonus
   comme malus. Sur soi, elle réduit nos poisons mais aussi nos boucliers. Les notes antérieures au 2026-11-29
   qui disent « retire » sont à lire « réduit de 40 % ». Suppression totale = autre effet (EFFECT_TOTAL_DEBUFF).
+- **Menace et dégâts de portées différentes** : décider « il va frapper » avec la portée max (étincelle 10) puis
+  estimer les dégâts avec la meilleure arme (fusil à pompe, portée 5) surestime la menace → boucliers gâchés à
+  15 cases (55121641). Estimer avec les seuls objets qui atteignent la case (`enemyHitProfileAt`).

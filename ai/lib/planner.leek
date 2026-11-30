@@ -155,6 +155,15 @@ function unshieldedPotential(target) {
 // Les boucliers absolus ne réduisent que les dégâts directs, et au plus de la valeur du coup :
 // contre un poireau poison à 0 de force (combat 54978580), ils ne valent rien.
 function enemyHitProfile(enemy) {
+    return enemyHitProfileAt(enemy, null);
+}
+
+// Même calcul, mais seulement avec les objets qui peuvent atteindre `cell` au prochain tour
+// (PM + portée + zone). Avant : la portée de l'étincelle (10) déclenchait la menace, puis on comptait
+// la rafale du fusil à pompe (portée 5) → Solidification + bouclier lancés à 15 cases (55121641, 55121627).
+function enemyHitProfileAt(enemy, cell) {
+    var dist = cell == null ? 0 : getCellDistance(getCell(enemy), cell);
+    var mp = getTotalMP(enemy);
     var tp = getTotalTP(enemy);
     var strength = getStrength(enemy);
     var bestTotal = 0;
@@ -162,6 +171,7 @@ function enemyHitProfile(enemy) {
     for (var w in getWeapons(enemy)) {
         var wd = WEAPON_DATA[w];
         if (wd == null || wd[I_DMG] <= 0) continue;
+        if (dist > mp + wd[I_MAX] + areaRadius(wd[I_AREA])) continue;
         var uses = floor(tp / wd[I_COST]);
         if (wd[I_USES] > 0) uses = min(uses, wd[I_USES]);
         var hits = uses * max(1, wd[I_HITS]);
@@ -174,6 +184,7 @@ function enemyHitProfile(enemy) {
     for (var c in getChips(enemy)) {
         var cd = CHIP_DATA[c];
         if (cd == null || cd[I_DMG] <= 0) continue;
+        if (dist > mp + cd[I_MAX] + areaRadius(cd[I_AREA])) continue;
         var uses = floor(tp / cd[I_COST]);
         if (cd[I_CD] > 0) uses = min(uses, 1);
         if (cd[I_USES] > 0) uses = min(uses, cd[I_USES]);
@@ -199,7 +210,7 @@ function availableSelfBuffs(target) {
     var result = [];
     // Un bouclier ne vaut rien si l'adversaire ne va pas nous frapper au prochain tour.
     var threatened = enemyLikelyAttacks(target, getCell());
-    var profile = threatened ? enemyHitProfile(target) : [0, 0];
+    var profile = threatened ? enemyHitProfileAt(target, getCell()) : [0, 0];
     var hits = profile[0];
     var vuln = threatened ? enemyAbsVulnerability(target) : 0;
     // Coups trop faibles pour qu'un bouclier serve (ex. build poison sans force).

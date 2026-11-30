@@ -42,11 +42,13 @@ Stats au niveau 51 (après restat, 2026-11-28) :
   Ancienne IA Python : [`ai/legacy/krazyklick_v0.py`](../../ai/legacy/krazyklick_v0.py)
 - Config cible : voir [`docs/game/build-recommendation.md`](../game/build-recommendation.md)
 
-### KrazyKeel — niveau 10 (créé le 2026-11-27, 10 000 habs)
+### KrazyKeel — niveau 14 (créé le 2026-11-27, 10 000 habs)
 - Bilan au 2026-11-30 : 47 victoires, 2 défaites.
 - Stats : 447 PV, force 10, **sagesse 70**, agilité 0, résistance 0, fréquence 100, PT 10, PM 3, RAM 6, 1 cœur.
 - Rôle visé : **soutien / tank** (soins + boucliers). Capital mis en sagesse (et vie) : cohérent avec le build final.
 - Arme (1/2) : pistolet. Puces (5/6) : shock, caillou, bandage, casque, protéines. Composants (1/8) : pomme.
+- 2026-11-30 : mitraillette, ressort, glace ; niv. 14 après 20 victoires. Conseil : crafter la RAM, acheter
+  sa propre motivation (3 560 habs) et le rocher (7 400 habs), ne pas déséquiper krazyKlick.
 - IA : même `ai/main.leek` (générique).
 
 ## Inventaire (2026-11-30, capture)

@@ -18,6 +18,7 @@ include("lib/survival.leek");
 include("lib/movement.leek");
 include("lib/summons.leek");
 include("lib/debuff.leek");
+include("lib/jump.leek");
 
 refreshTeam(); // équipe : liste des alliés (vide en solo → aucun changement de comportement)
 var target = chooseTarget();
@@ -65,7 +66,9 @@ if (target != null) {
             retreatFrom(target);
         } else {
             COVER_TURNS = 0;
-            approachAttackPosition(target);
+            // Saut (niv. 70) : si une case d'attaque est atteignable en sautant ce tour, on y va ;
+            // sinon approche normale à pied.
+            if (!tryJumpAttack(target)) approachAttackPosition(target);
         }
         attack = chooseAttackCell(target);
     }

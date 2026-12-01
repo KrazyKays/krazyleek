@@ -22,7 +22,7 @@ Stats au niveau 73 (capture du 2026-12-01) — 424 V / 2 N / 99 D, talent 622 :
 | **1 296** | 220 | 40 | 40 | **0** | 0 | 0 | 140 | **11** | **5** | 1 | 10 |
 
 - Capital : restat au niv. 51 (force 100 → +200, PT 30, PM 60, vie), puis **tout le capital des niv. 52–73 en vie**
-  → 1 296 PV : objectif ~1 300 PV atteint. Suite : décision D1 (résistance ou force), voir `roadmap.md`.
+  → 1 296 PV : objectif ~1 300 PV atteint. **À partir du niv. 74 : capital en résistance** (D1 validée le 2026-12-01, ~100 cap → +200 rés.).
 - Historique des changements d'équipement : `docs/game/build-recommendation.md` (sections par niveau).
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, fusil à pompe (mitraillette retirée au niv. 63)

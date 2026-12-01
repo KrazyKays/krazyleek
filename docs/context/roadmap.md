@@ -54,8 +54,8 @@ réduisent ce gain. À valider sur ~20 combats après le changement.
 | ≤ 73 | Stalactite (50), restat (51), 5ᵉ PM, Libération (60), fusil à pompe (63), Saut (70), vie → 1 296 PV (72–73) | — | — | debuff.leek, jump.leek | fait |
 | maintenant | **Plaque de fer** (+50 PV, +40 rés.) — recette possédée | 30 rochers, 50 briques, 20 cailloux, 40 écrous | farmer **+18 briques, +17 écrous** (inventaire 32/50, 23/40 au 2026-12-01) | aucun | prêt (ressources) |
 | 72 | **Kirabo** (composant : +100 PV, +20 force, +30 rés.) | 2 pommes de pin, 1 **topaze**, 1 jus, 10 sable | recette *(parmi les ~17 non identifiées ? à vérifier)*, topaze : 1 gemme turquoise *(topaze ? à vérifier)*, sable 12/10 ✔, jus *(à vérifier)* | aucun | à venir (recette + topaze à confirmer) |
-| 74–91 | **Capital → résistance** (100 cap = +200 rés.) — voir décision D1 | 5 cap/niv | — | aucun | décision |
-| **74** | **Armure** (bouclier absolu 25, 4 tours, 6 PT) — **seulement si D1 = résistance** (sans résistance, 25/coup ne valent ni 6 PT ni 85 500 habs) | 85 500 | si achetée : **sort la flamme** (24/PT, attaque la plus faible) | déjà dans `planner.leek` / `survival.leek` (SHIELD_CHIPS, DEFENSE_CHIPS) | à venir (conditionnel D1) |
+| 74–91 | **Capital → résistance** (100 cap = +200 rés.) — D1 **validée par le joueur le 2026-12-01** | 5 cap/niv | — | aucun | décidé |
+| **74** | **Armure** (bouclier absolu 25, 4 tours, 6 PT) — D1 = résistance validée → **à acheter** | 85 500 | si achetée : **sort la flamme** (24/PT, attaque la plus faible) | déjà dans `planner.leek` / `survival.leek` (SHIELD_CHIPS, DEFENSE_CHIPS) | à venir |
 | **77** | **Éboulement** (rockfall : 173 dégâts, 34,6/PT, 5 PT, portée 5–7, recharge 1) | 97 770 | remplace la **flamme** (24/PT), **pas le rocher** (portée min. 5 : le rocher reste indispensable à 2–4 cases). Si l'armure a déjà sorti la flamme : remplace la puce la moins utilisée (**motivation ou bouclier**, à trancher sur données de combat). 11 PT = Stalactite + éboulement ≈ 383. *(La note niv. 70 de build-recommendation disait l'inverse : la roadmap fait foi.)* | aucun (générique) | à venir |
 | 82 | Poire (+2 PT, **−400 PV**) | topaze, aragonite, 20 sable | — | aucun | **non** (−30 % de PV) — revoir après 100 |
 | **85** | **Destructeur** (arme : 160, 26,7/PT, portée 1–6 cercle, −17 force adverse) | 45 320 | remplace le **fusil à pompe** (ligne 1–5, 24,3/PT) → passer le fusil à KrazyKeel | aucun (l'entrave est ignorée par le planificateur, sans gêne) | à venir |
@@ -92,7 +92,7 @@ Conflits : **jus de poireau** (Kirabo 1, batterie 8, CD de KrazyKeel 3) ; **sabl
 ne crafter ni le noyau XN ni le Morus.
 
 ### 6. Décisions ouvertes
-- **D1 — Capital dès le niv. 74 (1 296 PV atteints) : résistance plutôt que force.** Recommandation :
+- **D1 — ✅ VALIDÉE (2026-12-01) — Capital dès le niv. 74 (1 296 PV atteints) : résistance plutôt que force.** Recommandation :
   **100 cap en résistance** (niv. 74–93, +200 rés.), puis force. **Conditionne l'armure (74).** Pourquoi : la résistance est à 2 pts/cap
   (la force à 1), multiplie bouclier + armure + Solidification (sous Solidification : × 3,9 au lieu de × 2,9),
   et c'est l'écart constaté contre les niv. 72–73. Pas de restat : on investit le nouveau capital.

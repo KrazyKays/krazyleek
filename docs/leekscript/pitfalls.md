@@ -65,3 +65,7 @@
 - **Différer un plan défensif** n'a de sens que si on peut sortir de sa portée (`canEscape`), sinon boucliers d'abord.
 - **Définitions de portée incohérentes** : « peut-on fuir ? » (portée max) et « faut-il attendre ? » (portée dangereuse)
   doivent utiliser la même mesure, sinon boucliers lancés puis recul (55122139). Voir `enemyThreatReaches`.
+- **Laser et zones** : `areaRadius(AREA_LASER_LINE)` vaut 0, mais le laser touche tout ce qui est aligné jusqu'à sa
+  portée max. Tout contrôle « ce tir touche-t-il X ? » (coffres, alliés) doit traiter le laser à part (`onLaserPath`).
+- **`canUseWeapon` / `canUseChip`** ne savent rien des coffres endormis ni des alliés : refaire nos contrôles
+  (`wouldWakeChest`, `wouldHitAlly`) même depuis la case actuelle.

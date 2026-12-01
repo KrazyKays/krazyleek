@@ -175,7 +175,8 @@ function approachAttackPosition(target) {
 function retreatScore(cell, pathLen, target, myReach) {
     var targetCell = getCell(target);
     var score = 0;
-    if (!enemyCanReach(target, cell)) score += 100;
+    // Même portée « dangereuse » que holdOutsideReach et canEscape (pas l'étincelle).
+    if (!enemyThreatReaches(target, cell)) score += 100;
     if (getCellDistance(cell, targetCell) <= myReach) score += 50;
     if (!exposedTo(cell, target)) score += 10;
     score -= chestDangerAt(cell) / 5;

@@ -29,12 +29,19 @@ function areaRadius(area) {
     return 0; // AREA_POINT et zones spéciales
 }
 
-// Un tir zone sur `targetCell` toucherait-il un coffre endormi ? (on ne doit pas le réveiller)
-function wouldWakeChest(data, targetCell) {
-    var radius = areaRadius(data[I_AREA]);
-    if (radius == 0) return false;
+// Un tir de `data` depuis `from` sur `targetCell` toucherait-il un coffre endormi ? (on ne doit pas le réveiller)
+// Laser (AREA_LASER_LINE, rayon 0 dans areaRadius) : il touche tout ce qui est aligné jusqu'à sa portée max,
+// y compris un coffre derrière la cible (conseil du 2026-12-01). Le coffre visé lui-même n'est pas compté pour
+// le laser : finishableChest ne le vise que si on peut l'achever dans le tour.
+function wouldWakeChest(data, from, targetCell) {
+    var area = data[I_AREA];
+    var radius = areaRadius(area);
+    if (radius == 0 && area != AREA_LASER_LINE) return false;
     for (var chest in aliveChests()) {
-        if (!isAwakeChest(chest) && getCellDistance(getCell(chest), targetCell) <= radius) return true;
+        if (isAwakeChest(chest)) continue;
+        var c = getCell(chest);
+        if (radius > 0 && getCellDistance(c, targetCell) <= radius) return true;
+        if (area == AREA_LASER_LINE && c != targetCell && onLaserPath(from, targetCell, c, data[I_MAX])) return true;
     }
     return false;
 }

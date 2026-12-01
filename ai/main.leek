@@ -53,7 +53,9 @@ if (target != null) {
         attack = null;
         retreatFrom(target);
         // Pas réellement à l'abri (il nous atteint quand même) : autant frapper avec ce qui reste.
-        if (enemyCanReach(target, getCell())) {
+        // Même définition que canEscape (objets dangereux + saut) : sinon une étincelle à portée 10 annulait
+        // l'attente que canEscape venait de décider (conseil du 2026-12-01).
+        if (enemyThreatReaches(target, getCell())) {
             debug("[plan] pas d'abri réel : on attaque quand même");
             waiting = false;
             attack = chooseAttackCell(target);
@@ -66,7 +68,7 @@ if (target != null) {
         // aucune attaque rentable : se mettre à couvert, mais UN tour seulement, puis reprendre l'approche
         // (55014975 : planté 2 tours en ligne de vue ; 55030551 : couverture à chaque tour contre des
         // boucliers permanents → plus jamais d'approche, 89 PT perdus).
-        var exposedNow = exposedTo(getCell(), target) && enemyCanReach(target, getCell());
+        var exposedNow = exposedTo(getCell(), target) && enemyThreatReaches(target, getCell());
         if (getAbsoluteShield(target) >= 40 && exposedNow && COVER_TURNS < 1) {
             COVER_TURNS++;
             debug("[plan] bouclier adverse " + getAbsoluteShield(target) + " : aucune attaque rentable, on se couvre");

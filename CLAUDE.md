@@ -17,8 +17,10 @@ Ce repo sert d'atelier pour écrire, tester et optimiser des IA pour [Leek Wars]
 | `docs/context/` | Profil du joueur : poireaux, builds, équipement, stratégie. **À lire avant d'écrire une IA.** |
 | `tools/` | Scripts (sync API, simulateur local, analyse de combats, `xp_stats.py` : XP par mode). |
 | `fights/` | Données de combats téléchargées (ignorées par git sauf `fights/notes/`). |
-| `.claude/skills/` | Skills : `/leek-write`, `/leek-review`, `/leek-fight-review`, `/leek-levelup`. |
-| `.claude/agents/` | Agents spécialisés (`leek-strategist`). |
+| `docs/context/roadmap.md` | Feuille de route des poireaux et jalons (tenue par `leek-progression`). |
+| `docs/council/` | Comptes rendus du conseil (`/leek-council`). |
+| `.claude/skills/` | Skills : `/leek-write`, `/leek-review`, `/leek-fight-review`, `/leek-levelup`, `/leek-council`. |
+| `.claude/agents/` | Conseil de 4 agents : `leek-strategist` (tactique), `leek-engineer` (code/outillage), `leek-progression` (évolution, jalons), `leek-curator` (propreté du dépôt). |
 
 ## Règles pour écrire du LeekScript
 1. **Ne jamais inventer une fonction de l'API.** Vérifier dans `docs/leekscript/api-reference.md`
@@ -38,7 +40,10 @@ Ce repo sert d'atelier pour écrire, tester et optimiser des IA pour [Leek Wars]
   **Évitable** (erreur IA → corriger le code) / **Écart de niveau** (ne pas sur-adapter le code ;
   dire ce qui manque et quand on l'aura) / **Mixte**. Outil : `tools/analyze_fight.py` (section DIAGNOSTIC).
 - **Chaque montée de niveau** (annoncée, ou visible dans un combat) → skill `leek-levelup` :
-  proposer de soi-même un nouveau setup armes / puces / composants / capital (`tools/unlocks.py`).
+  proposer de soi-même un nouveau setup armes / puces / composants / capital (`tools/unlocks.py`),
+  puis faire mettre à jour `docs/context/roadmap.md` par l'agent `leek-progression`.
+- **Tous les ~10 niveaux de krazyKlick** (ou sur demande) → `/leek-council` : séance complète du conseil
+  (le proposer de soi-même quand le palier est franchi).
 
 ## Workflow
 1. Lire `docs/context/profile.md` (build et stratégie actuels).
@@ -57,4 +62,5 @@ Ce repo sert d'atelier pour écrire, tester et optimiser des IA pour [Leek Wars]
 - [ ] `tools/` : sync avec l'API Leek Wars (nécessite un token, via le formulaire sécurisé — jamais en clair).
 - [ ] `tools/` : simulateur local (leek-wars-generator) pour des combats en masse.
 - [x] Analyse de combats : `tools/analyze_fight.py <id>` (+ notes dans `fights/notes/`).
+- [x] Conseil de 4 agents + `/leek-council` (plan d'action priorisé, feuille de route des jalons).
 - [ ] Boucle d'optimisation automatique.

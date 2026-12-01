@@ -317,3 +317,18 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - À venir : Armure (74, bouclier 25 sur 4 tours, 6 PT : non) ; Épée (75, corps à corps : non) ;
   **Éboulement (77, 97 770 habs, ≈ 173 dégâts, 34,6/PT, portée 5–7) → remplace le rocher** ;
   Kirabo (72, composant +100 PV +20 force +30 résistance : topaze manquante) ; Vaccin (80) : non.
+
+## Niveau 73 (krazyKlick, 2026-12-01) — et KrazyKeel niv. 14
+- **krazyKlick** : 1 296 PV, objectif ~1 300 PV atteint. Aucun objet débloqué aux niv. 72–73 sauf le Kirabo
+  (composant, topaze + recette manquantes).
+- **Capital à partir du niv. 74** : décision D1 du conseil (`docs/council/2026-12-01.md`) → **résistance** recommandée
+  (2 rés./capital, multiplie bouclier, Solidification et armure ; c'est l'écart constaté contre les niv. 72–73).
+- **Arbitrage (remplace la note du niv. 70)** :
+  - Armure (74, 85 500) : **oui seulement si D1 = résistance**, à la place de la **flamme** (24/PT, l'attaque la plus faible).
+    Gérée par l'IA (`SHIELD_CHIPS`, `DEFENSE_CHIPS`).
+  - Éboulement (77, 97 770, 34,6/PT) remplace la **flamme** (ou, si l'armure l'a déjà sortie, la puce la moins utile :
+    motivation ou bouclier) — **pas le rocher** : portée min. 5, le rocher reste nécessaire à 2–4 cases.
+- **Plaque de fer** : manque 18 briques et 17 écrous (inventaire du 2026-12-01). Priorité n° 1 des ressources.
+- **KrazyKeel** : RAM craftée, motivation et rocher achetés (fait). 2 emplacements de puces libres, mais tout le marché
+  ≤ niv. 14 est déjà possédé → prochain achat : fusil à pompe (16, à la place du pistolet), soin (20).
+  Prochain capital : **4ᵉ PM** (20 capital).

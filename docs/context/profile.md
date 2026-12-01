@@ -1,7 +1,7 @@
 # Profil joueur
 
 > Source de vérité pour adapter les IA. Mettre à jour à chaque changement de build.
-> Dernière mise à jour : 2026-11-26.
+> Dernière mise à jour : 2026-12-01 (captures du jeu).
 
 ## Éleveur
 - Talent éleveur : 100
@@ -13,27 +13,20 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 71
+### krazyKlick — niveau 73
 
-Stats au niveau 51 (après restat, 2026-11-28) :
+Stats au niveau 73 (capture du 2026-12-01) — 424 V / 2 N / 99 D, talent 622 :
 
 | Vie | Force | Sagesse | Agilité | Résistance | Science | Magie | Fréquence | PT | PM | Cœurs | RAM |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ≈790 | 220 | 0 | 40 | 0 | 0 | 0 | **140** | **11** | **5** | 1 | **10** |
+| **1 296** | 220 | 40 | 40 | **0** | 0 | 0 | 140 | **11** | **5** | 1 | 10 |
 
-- Capital (300, niveau 51, restat le 2026-11-28) : force 100 (+200), PT 30 (11ᵉ), PM 60 (4ᵉ + 5ᵉ), vie 110 (+440)
-- Niveau 52 (2026-11-28) : +5 capital en vie (fait, 813 PV)
-- Niveau 53 (2026-11-28) : +5 capital en vie
-- Niveaux 54–59 (2026-11-29) : capital en vie → **974 PV**. 
-- **Niveau 60 (2026-11-29)** : Libération achetée et équipée à la place des bottes ; 997 PV
-- Niveau 63 (2026-11-29) : fusil à pompe à la place de la mitraillette (fait)
-- Niveau 68 (2026-11-29) : 1 181 PV
-- Niveau 70 (2026-11-30) : capital en vie (objectif ~1 300 PV puis force) ; **Saut** équipé à la place de l'étincelle
-- Niveau 71 (2026-11-30) : 1 250 PV
-- Bottes en cuir à la place du bulbe chétif depuis le 2026-11-28 (test contre les kiteurs)
+- Capital : restat au niv. 51 (force 100 → +200, PT 30, PM 60, vie), puis **tout le capital des niv. 52–73 en vie**
+  → 1 296 PV : objectif ~1 300 PV atteint. Suite : décision D1 (résistance ou force), voir `roadmap.md`.
+- Historique des changements d'équipement : `docs/game/build-recommendation.md` (sections par niveau).
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, fusil à pompe (mitraillette retirée au niv. 63)
-- Puces (10/10) : éclair, flamme, **Stalactite** (à la place du caillou, niv. 50), rocher, protéines, motivation, étincelle, bouclier, Solidification, **Libération** (niv. 60, à la place des bottes ; bulbe retiré le 2026-11-28 ; casque retiré au niv. 48 ; bandage au niv. 46)
+- Puces (10/10) : éclair, flamme, Stalactite, rocher, protéines, motivation, **Saut** (niv. 70, à la place de l'étincelle), bouclier, Solidification, Libération
 - Composants (5/8) : ressort (+20 force, +40 agilité), pomme (+100 PV), RAM (+4 RAM), ventilateur (+40 fréquence),
   **CD** (+40 sagesse, crafté le 2026-11-28 → 4 % de vol de vie)
   Recettes possédées non craftées : noyau XN.a-56 (+4 cœurs),
@@ -45,22 +38,24 @@ Stats au niveau 51 (après restat, 2026-11-28) :
 - Config cible : voir [`docs/game/build-recommendation.md`](../game/build-recommendation.md)
 
 ### KrazyKeel — niveau 14 (créé le 2026-11-27, 10 000 habs)
-- Bilan au 2026-11-30 : 47 victoires, 2 défaites.
-- Stats : 447 PV, force 10, **sagesse 70**, agilité 0, résistance 0, fréquence 100, PT 10, PM 3, RAM 6, 1 cœur.
-- Rôle visé : **soutien / tank** (soins + boucliers). Capital mis en sagesse (et vie) : cohérent avec le build final.
-- Arme (1/2) : pistolet. Puces (5/6) : shock, caillou, bandage, casque, protéines. Composants (1/8) : pomme.
-- 2026-11-30 : mitraillette, ressort, glace ; niv. 14 après 20 victoires. Conseil : crafter la RAM, acheter
-  sa propre motivation (3 560 habs) et le rocher (7 400 habs), ne pas déséquiper krazyKlick.
+- Capture du 2026-12-01 : 68 V / 0 N / 2 D, talent 178.
+- Stats : **539 PV**, force 30, **sagesse 70**, agilité 40, résistance 0, fréquence 100, PT 10, **PM 3**, **RAM 10**, 1 cœur.
+- Rôle visé : **soutien / tank** (soins + boucliers), voir D5 dans `roadmap.md`.
+- Armes (2/2) : pistolet, mitraillette.
+- Puces (8/10) : choc, caillou, glace, rocher, bandage, casque, protéines, motivation (rocher + motivation achetés le 2026-12-01).
+- Composants (3/8) : pomme, ressort, **RAM** (craftée le 2026-12-01).
 - IA : même `ai/main.leek` (générique).
 
-## Inventaire (2026-11-30, capture)
-Ressources : écrous 26, briques 31, glaçons 30, cailloux 33, rochers 38, branches 26, sable 6, jus de poireau 5,
-eau de mer 7, plaques de métal 8, clés de 12 mm 7, lierre 4, feuilles 4, fleurs 4, carottes 7, noix de coco 3,
-pommes de pin 4, crâne 2, flocons 3, champignons 3, cônes 3, rose des sables 1.
+## Inventaire (2026-12-01, capture — 56 objets, valeur estimée 13,6 M habs)
+Lecture des icônes (quantités sûres, attribution *(à vérifier)* quand l'icône est ambiguë) :
+rochers 43, cailloux 36, **briques 32**, **écrous 23**, glaçons 32 *(à vérifier)*, branches 29, sable 12, carottes 8,
+plaques de métal 8, clés de 12 mm 7, eau de mer 7 *(à vérifier)*, « tas blanc » 7 *(sel ? à vérifier)*, lierre 5, fleurs 5,
+substance verte 5 *(à vérifier)*, feuilles 4, pommes de pin 4, cônes 3, flocons 3, noix de coco 3, crâne 2, cadeaux 2,
+et à l'unité : champignon, rose des sables, pierre noire, gemme turquoise *(topaze ? aquamarine ? à vérifier)*,
+statuette brune *(à vérifier)*, jus de poireau *(quantité non lisible, à vérifier)*.
+Objets : bottes en cuir (puce), pistolet, ~17 recettes *(lesquelles ? à relever : batterie / carte mère ?)*.
 **Potions de restat : 3** (fioles arc-en-ciel).
-Craftable tout de suite : ressort, RAM, pomme, noyau XN.a-56 (sable tout juste suffisant).
-Manque : plaque de fer (−19 briques, −14 écrous), Orange (−4 feuilles, −2 carottes, −2 pommes),
-Morus (chair d'aubergine), Limbani (statuettes, aragonite, 16 carottes).
+Manque : **plaque de fer (−18 briques, −17 écrous)**, Kirabo (topaze + recette), Limbani (statuettes, aragonite, 10 carottes).
 
 ### 3ᵉ poireau
 - Impossible avant qu'un poireau atteigne le niveau 100.

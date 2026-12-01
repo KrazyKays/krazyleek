@@ -5,7 +5,7 @@
 > `tools/unlocks.py`, `fights/notes/`. Prix = marché (API, relevé du 2026-11-26).
 > Statuts : **à venir** / **prêt** (débloqué, à faire) / **fait**. *(à vérifier)* = donnée non confirmée.
 >
-> Mises à jour : 2026-12-01 (création) ; 2026-12-01 (krazyKlick niv. 73, KrazyKeel RAM/motivation/rocher faits, arbitrages armure/éboulement).
+> Mises à jour : 2026-12-01 (création) ; 2026-12-01 (krazyKlick niv. 73, KrazyKeel RAM/motivation/rocher faits, arbitrages armure/éboulement) ; 2026-12-01 (krazyKlick niv. 74 : armure achetée à la place de la motivation, D1 en cours, flamme conservée).
 
 ---
 
@@ -24,13 +24,15 @@
 
 ## krazyKlick
 
-### 1. État (2026-12-01)
-- **Niveau 73**, rôle : **attaquant force** (solo prioritaire), **1 296 PV** (objectif ~1 300 atteint), 424 V / 2 N / 99 D.
-- Stats : force 220, sagesse 40, agilité 40, **résistance 0**, fréquence 140, 11 PT, 5 PM, RAM 10.
-- Capital : tout dépensé (force 100, PT 30, PM 60, reste en vie, dont les niv. 72–73). Prochain capital (niv. 74) :
-  décision D1. Il reste ~30 cap à 4 PV/cap avant le palier à 3 PV *(à vérifier)*.
-- Armes : laser, fusil à pompe. Puces (10/10) : éclair, flamme, Stalactite, rocher, protéines, motivation,
-  Saut, bouclier, Solidification, Libération. Composants 5/8 : ressort, pomme, RAM, ventilateur, CD.
+### 1. État (2026-12-01, niv. 74)
+- **Niveau 74**, rôle : **attaquant force** (solo prioritaire), **1 296 PV**, 424 V / 2 N / 99 D *(bilan relevé au niv. 73)*.
+- Stats : force 220, sagesse 40, agilité 40, **résistance 10** (5 cap du niv. 74, D1 en cours), fréquence 140, 11 PT, 5 PM, RAM 10.
+- Capital : niv. 74 → 5 cap en résistance (+10). Suite : 5 cap/niv en résistance jusqu'à +200 (≈ niv. 93).
+- Armes : laser, fusil à pompe. Puces (10/10) : éclair, flamme, Stalactite, rocher, protéines, **Armure** (remplace la
+  motivation), Saut, bouclier, Solidification, Libération. Composants 5/8 : ressort, pomme, RAM, ventilateur, CD.
+- **Usage mesuré** (16 combats solo niv. 73, utilisations / dégâts) : flamme 29 / 2 975, Stalactite 25 / 4 455,
+  rocher 24 / 2 436, éclair 23 / 2 260, protéines 18, bouclier 16, laser 16 / 1 248, motivation 15, Solidification 11,
+  Saut 10, Libération 6, fusil à pompe 4 / 92. → la **flamme est la 2ᵉ source de dégâts : elle reste**.
 - Faiblesse relevée (`fights/notes/2026-11-30-defaites-niv71.md`) : **résistance 0** contre 195–250 chez les niv. 72–73.
 
 ### 2. Gain par point de capital (niv. 71, 1 250 PV, force 220)
@@ -54,11 +56,11 @@ réduisent ce gain. À valider sur ~20 combats après le changement.
 | ≤ 73 | Stalactite (50), restat (51), 5ᵉ PM, Libération (60), fusil à pompe (63), Saut (70), vie → 1 296 PV (72–73) | — | — | debuff.leek, jump.leek | fait |
 | maintenant | **Plaque de fer** (+50 PV, +40 rés.) — recette possédée | 30 rochers, 50 briques, 20 cailloux, 40 écrous | farmer **+18 briques, +17 écrous** (inventaire 32/50, 23/40 au 2026-12-01) | aucun | prêt (ressources) |
 | 72 | **Kirabo** (composant : +100 PV, +20 force, +30 rés.) | 2 pommes de pin, 1 **topaze**, 1 jus, 10 sable | recette *(parmi les ~17 non identifiées ? à vérifier)*, topaze : 1 gemme turquoise *(topaze ? à vérifier)*, sable 12/10 ✔, jus *(à vérifier)* | aucun | à venir (recette + topaze à confirmer) |
-| 74–91 | **Capital → résistance** (100 cap = +200 rés.) — D1 **validée par le joueur le 2026-12-01** | 5 cap/niv | — | aucun | décidé |
-| **74** | **Armure** (bouclier absolu 25, 4 tours, 6 PT) — D1 = résistance validée → **à acheter** | 85 500 | si achetée : **sort la flamme** (24/PT, attaque la plus faible) | déjà dans `planner.leek` / `survival.leek` (SHIELD_CHIPS, DEFENSE_CHIPS) | à venir |
-| **77** | **Éboulement** (rockfall : 173 dégâts, 34,6/PT, 5 PT, portée 5–7, recharge 1) | 97 770 | remplace la **flamme** (24/PT), **pas le rocher** (portée min. 5 : le rocher reste indispensable à 2–4 cases). Si l'armure a déjà sorti la flamme : remplace la puce la moins utilisée (**motivation ou bouclier**, à trancher sur données de combat). 11 PT = Stalactite + éboulement ≈ 383. *(La note niv. 70 de build-recommendation disait l'inverse : la roadmap fait foi.)* | aucun (générique) | à venir |
+| 74–93 | **Capital → résistance** (100 cap = +200 rés.) — D1 validée le 2026-12-01 ; niv. 74 : 5 cap → rés. 10 | 5 cap/niv | — | aucun | **en cours** (5/100 cap) |
+| 74 | **Armure** (bouclier absolu 25, 4 tours, 6 PT) — achetée le 2026-12-01, remplace la **motivation** (buff d'approche, 0 dégât direct). La flamme reste (2ᵉ source de dégâts : 2 975 en 16 combats) | 85 500 | — | déjà dans `planner.leek` / `survival.leek` (SHIELD_CHIPS, DEFENSE_CHIPS) | fait |
+| **77** | **Éboulement** (rockfall : 173 dégâts, 34,6/PT, 5 PT, portée 5–7, recharge 1) | 97 770 | **La flamme ne sort pas.** Puce sortante décidée au niv. 77 sur les mêmes statistiques d'usage (~16 combats solo) : **bouclier** si l'Armure le rend redondant (comparer ses usages à ceux de l'Armure), sinon **rocher** (battu par l'Éboulement à 5–7 cases, mais seul à 2–4). Préparer : relever usages/dégâts sur les combats niv. 74–76. 11 PT = Stalactite + éboulement ≈ 383. | aucun (générique) | à venir |
 | 82 | Poire (+2 PT, **−400 PV**) | topaze, aragonite, 20 sable | — | aucun | **non** (−30 % de PV) — revoir après 100 |
-| **85** | **Destructeur** (arme : 160, 26,7/PT, portée 1–6 cercle, −17 force adverse) | 45 320 | remplace le **fusil à pompe** (ligne 1–5, 24,3/PT) → passer le fusil à KrazyKeel | aucun (l'entrave est ignorée par le planificateur, sans gêne) | à venir |
+| **85** | **Destructeur** (arme : 160, 26,7/PT, portée 1–6 cercle, −17 force adverse) | 45 320 | remplace le **fusil à pompe** — **confirmé** (4 tirs / 92 dégâts en 16 combats) ; rien à faire avant → passer le fusil à KrazyKeel | aucun (l'entrave est ignorée par le planificateur, sans gêne) | à venir |
 | 86–94 | Destructeur instable (226 600), lance-flammes (90), Prisme (92, 166 660) | — | — | poison : `planner.leek` | non |
 | **95** | **Laser B** (arme : 176, 35,2/PT, 5 PT, + soin allié) | 77 490 | remplace le **laser** (27/PT) → laser à KrazyKeel | **à vérifier** : `team.leek` (`wouldHitAlly` bloque un tir qui soignerait l'allié) | à venir |
 | 97 | Refroidisseur liquide (+40 agi., +100 fréq.) remplace le ventilateur | 1 ventilateur, 1 ressort, **2 aquamarines**, 1 flocon, **35 eau de mer**, 5 clés 12 mm | aquamarine 0, eau de mer 7/35 | aucun | à venir (optionnel) |
@@ -74,9 +76,10 @@ Le noyau XN (+4 cœurs) reste inutile (~300 k opérations / 1 M), sauf si l'IA a
 ### 4. Budget habs (jusqu'au niv. 100)
 | Poste | Habs |
 |---|---|
-| Armure 85 500 + éboulement 97 770 + destructeur 45 320 + laser B 77 490 + iceberg 87 330 | **393 410** |
+| Armure 85 500 (**payée**, niv. 74) | — |
+| Éboulement 97 770 + destructeur 45 320 + laser B 77 490 + iceberg 87 330 | **307 910** |
 | Batterie / carte mère (100 + boîte de 10 000) | ≈ 10 100 |
-| Disponible | ≈ 1 500 000 |
+| Disponible | ≈ 1 415 000 *(≈ 1,5 M − armure, à vérifier)* |
 → Aucune vente nécessaire. Garder une **réserve ≥ 500 k** pour 100–110 (hache 108 100, Prisme 166 660,
 bulbe rocheux 159 370) et le 3ᵉ poireau.
 
@@ -92,10 +95,12 @@ Conflits : **jus de poireau** (Kirabo 1, batterie 8, CD de KrazyKeel 3) ; **sabl
 ne crafter ni le noyau XN ni le Morus.
 
 ### 6. Décisions ouvertes
-- **D1 — ✅ VALIDÉE (2026-12-01) — Capital dès le niv. 74 (1 296 PV atteints) : résistance plutôt que force.** Recommandation :
+- **D1 — VALIDÉE (2026-12-01), en cours (5/100 cap au niv. 74) — Capital dès le niv. 74 (1 296 PV atteints) : résistance plutôt que force.** Recommandation :
   **100 cap en résistance** (niv. 74–93, +200 rés.), puis force. **Conditionne l'armure (74).** Pourquoi : la résistance est à 2 pts/cap
   (la force à 1), multiplie bouclier + armure + Solidification (sous Solidification : × 3,9 au lieu de × 2,9),
   et c'est l'écart constaté contre les niv. 72–73. Pas de restat : on investit le nouveau capital.
+- **D7 — Puce sortante au niv. 77 (éboulement)** : bouclier (si redondant avec l'Armure) ou rocher ; décision sur les
+  stats d'usage des combats niv. 74–76. La flamme est exclue (2ᵉ source de dégâts).
 - **D2 — 12ᵉ PT** : au niveau 100 (avec les +50), sauf si la **batterie** tombe avant (alors non).
 - **D3 — 3ᵉ poireau (niv. 100)** : le créer (débloque les combats éleveur à 3, mais dilue les 50 combats/jour).
   Recommandation : **magie / poison** (ignore boucliers et résistance, méta des niv. 50) plutôt qu'un 2ᵉ force.

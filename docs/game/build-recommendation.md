@@ -344,3 +344,15 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - Capital : **5 en résistance** (D1). À 10 rés. l'effet est encore faible ; il devient sensible vers 60–100 rés. (niv. 80–84).
 - Niv. 77 (Éboulement) : décider la puce sortante avec les mêmes statistiques (bouclier ou rocher).
 - Fusil à pompe : 92 dégâts en 16 combats → le Destructeur (85) le remplacera ; rien d'utile avant.
+
+## Niveau 77 (krazyKlick, 2026-12-01) — Éboulement
+- **Éboulement (97 770 ; 5 PT, 5–7 en cercle, ≈ 173 dégâts, 34,6/PT, recharge 1) à la place du rocher** (5 PT, 2–6, 24,6/PT).
+  - À 5–7 cases, il fait +40 % de dégâts pour le même coût et la même recharge.
+  - À 2–4 cases, le rocher n'est plus indispensable : Stalactite (2–7), flamme (2–7), éclair (1–10 ligne), fusil à pompe (1–5).
+  - Le bouclier reste : il s'empile avec l'Armure et la Solidification et grandit avec la résistance (tanks = archétype n° 1).
+  - À revoir après ~15 combats avec les statistiques d'usage (Éboulement vs rocher, bouclier vs Armure).
+- IA : aucune modification (puce de dégâts générique, `CHIP_ROCKFALL` dans `items.leek` ; zone en cercle 1 → le
+  planificateur évite de se toucher et de toucher un coffre).
+- Capital : résistance (D1), ≈ 40 rés. au niv. 77.
+- À venir : vaccin (80, soin sur la durée : non), mutation (83 : non), **Destructeur (85, 45 320) à la place du fusil à pompe**.
+  2ᵉ séance du conseil vers le niv. 81.

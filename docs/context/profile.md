@@ -13,7 +13,7 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 74
+### krazyKlick — niveau 77
 
 Stats au niveau 73 (capture du 2026-12-01) — 424 V / 2 N / 99 D, talent 622 :
 
@@ -24,10 +24,11 @@ Stats au niveau 73 (capture du 2026-12-01) — 424 V / 2 N / 99 D, talent 622 :
 - Capital : restat au niv. 51 (force 100 → +200, PT 30, PM 60, vie), puis **tout le capital des niv. 52–73 en vie**
   → 1 296 PV : objectif ~1 300 PV atteint. **À partir du niv. 74 : capital en résistance** (D1 validée le 2026-12-01, ~100 cap → +200 rés.).
 - Niveau 74 (2026-12-01) : 5 capital en résistance (→ 10 rés. *(à confirmer en jeu)*) ; **Armure** à la place de la motivation.
+- Niveau 77 (2026-12-01) : **Éboulement** acheté, à la place du rocher ; capital 75–77 en résistance (≈ 40 rés. *(à confirmer)*).
 - Historique des changements d'équipement : `docs/game/build-recommendation.md` (sections par niveau).
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, fusil à pompe (mitraillette retirée au niv. 63)
-- Puces (10/10) : éclair, flamme, Stalactite, rocher, protéines, **Armure** (niv. 74, à la place de la motivation), **Saut** (niv. 70, à la place de l'étincelle), bouclier, Solidification, Libération
+- Puces (10/10) : éclair, flamme, Stalactite, **Éboulement** (niv. 77, à la place du rocher), protéines, **Armure** (niv. 74, à la place de la motivation), **Saut** (niv. 70, à la place de l'étincelle), bouclier, Solidification, Libération
 - Composants (5/8) : ressort (+20 force, +40 agilité), pomme (+100 PV), RAM (+4 RAM), ventilateur (+40 fréquence),
   **CD** (+40 sagesse, crafté le 2026-11-28 → 4 % de vol de vie)
   Recettes possédées non craftées : noyau XN.a-56 (+4 cœurs),

@@ -53,15 +53,24 @@ def item_tables():
     return chip_by_tpl, weapon_by_tpl, weapon_by_item
 
 
+def cell_xy(cell, width):
+    """Coordonnées (x, y) d'une case sur la grille en losange.
+    Les lignes alternent `width` et `width - 1` cases (ids 0..w-1, puis w..2w-2, …) ;
+    voisins : +w → x+1, +(w-1) → y-1."""
+    r, i = divmod(cell, 2 * width - 1)
+    if i < width:
+        row, px = 2 * r, 2 * i
+    else:
+        row, px = 2 * r + 1, 2 * (i - width) + 1
+    return (px + row) // 2, (px - row) // 2
+
+
 def distance(a, b, width):
-    """Distance de Manhattan sur la grille en losange (voisins : ±(w-1), ±w)."""
-    delta, best = b - a, None
-    for s in range(-60, 61):
-        du = delta - (width - 1) * s
-        dv = s - du
-        m = abs(du) + abs(dv)
-        best = m if best is None or m < best else best
-    return best
+    """Distance de Manhattan (getCellDistance) entre deux cases.
+    Ancienne version (avant le 2026-12-01) : résolution sur un réseau infini → elle « faisait le tour »
+    de la carte (ex. cases 210 et 122 : 5 au lieu de 34) et faussait les colonnes dist et les « tours vides »."""
+    (x1, y1), (x2, y2) = cell_xy(a, width), cell_xy(b, width)
+    return abs(x1 - x2) + abs(y1 - y2)
 
 
 def main(argv):

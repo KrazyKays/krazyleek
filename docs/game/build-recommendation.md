@@ -332,3 +332,15 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - **KrazyKeel** : RAM craftée, motivation et rocher achetés (fait). 2 emplacements de puces libres, mais tout le marché
   ≤ niv. 14 est déjà possédé → prochain achat : fusil à pompe (16, à la place du pistolet), soin (20).
   Prochain capital : **4ᵉ PM** (20 capital).
+
+## Niveau 74 (krazyKlick, 2026-12-01) — Armure
+- **Usage mesuré sur 16 combats solo niv. 73** (utilisations / dégâts totaux) : flamme 29 / 2 975, Stalactite 25 / 4 455,
+  rocher 24 / 2 436, éclair 23 / 2 260, protéines 18, bouclier 16, laser 16 / 1 248, motivation 15, Solidification 11,
+  Saut 10, Libération 6, fusil à pompe 4 / 92.
+- **Correction de l'arbitrage du niv. 73** : la flamme (sans recharge, 2–7 en cercle) est notre 2ᵉ source de dégâts → elle reste.
+- **Armure (85 500) à la place de la motivation** : la motivation (+2 PT 3 tours) ne fait aucun dégât et sert surtout pendant
+  l'approche ; l'Armure (bouclier absolu 25 × (1 + rés./100), 4 tours, 6 PT) s'ajoute au bouclier et à la Solidification
+  (combo tank). IA : gérée sans code (`SHIELD_CHIPS`, `DEFENSE_CHIPS`) ; la motivation absente est simplement ignorée.
+- Capital : **5 en résistance** (D1). À 10 rés. l'effet est encore faible ; il devient sensible vers 60–100 rés. (niv. 80–84).
+- Niv. 77 (Éboulement) : décider la puce sortante avec les mêmes statistiques (bouclier ou rocher).
+- Fusil à pompe : 92 dégâts en 16 combats → le Destructeur (85) le remplacera ; rien d'utile avant.

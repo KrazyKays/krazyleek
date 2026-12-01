@@ -5,7 +5,7 @@
 > `tools/unlocks.py`, `fights/notes/`. Prix = marché (API, relevé du 2026-11-26).
 > Statuts : **à venir** / **prêt** (débloqué, à faire) / **fait**. *(à vérifier)* = donnée non confirmée.
 >
-> Mises à jour : 2026-12-01 (création).
+> Mises à jour : 2026-12-01 (création) ; 2026-12-01 (krazyKlick niv. 73, KrazyKeel RAM/motivation/rocher faits, arbitrages armure/éboulement).
 
 ---
 
@@ -25,9 +25,10 @@
 ## krazyKlick
 
 ### 1. État (2026-12-01)
-- **Niveau 71**, rôle : **attaquant force** (solo prioritaire), 1 250 PV.
-- Capital : 400 dépensés / 400 (force 100 → +200, PT 30 → 11 PT, PM 60 → 5 PM, vie 210 → +840 PV).
-  Vie encore à 4 PV/capital pendant 40 capital (jusqu'à +1 000 PV investis), puis 3 PV.
+- **Niveau 73**, rôle : **attaquant force** (solo prioritaire), **1 296 PV** (objectif ~1 300 atteint), 424 V / 2 N / 99 D.
+- Stats : force 220, sagesse 40, agilité 40, **résistance 0**, fréquence 140, 11 PT, 5 PM, RAM 10.
+- Capital : tout dépensé (force 100, PT 30, PM 60, reste en vie, dont les niv. 72–73). Prochain capital (niv. 74) :
+  décision D1. Il reste ~30 cap à 4 PV/cap avant le palier à 3 PV *(à vérifier)*.
 - Armes : laser, fusil à pompe. Puces (10/10) : éclair, flamme, Stalactite, rocher, protéines, motivation,
   Saut, bouclier, Solidification, Libération. Composants 5/8 : ressort, pomme, RAM, ventilateur, CD.
 - Faiblesse relevée (`fights/notes/2026-11-30-defaites-niv71.md`) : **résistance 0** contre 195–250 chez les niv. 72–73.
@@ -50,13 +51,12 @@ réduisent ce gain. À valider sur ~20 combats après le changement.
 ### 3. Jalons
 | Niv | Quoi | Coût | Prérequis à préparer avant | Code IA | Statut |
 |---|---|---|---|---|---|
-| ≤ 71 | Stalactite (50), restat (51), 5ᵉ PM, Libération (60), fusil à pompe (63), Saut (70), vie → 1 250 PV | — | — | debuff.leek, jump.leek | fait |
-| maintenant | **Plaque de fer** (+50 PV, +40 rés.) — recette possédée | 30 rochers, 50 briques, 20 cailloux, 40 écrous | farmer **+19 briques, +14 écrous** (+4/+4 si la RAM de KrazyKeel passe avant) | aucun | prêt (ressources) |
-| 72–73 | Capital : vie jusqu'à ~1 300 PV (≈ 12 cap) | 12 cap | — | — | à venir |
-| 72 | **Kirabo** (composant : +100 PV, +20 force, +30 rés.) | 2 pommes de pin, 1 **topaze**, 1 jus, 10 sable | recette *(non obtenue ?)*, topaze 0, sable 6/10 | aucun | à venir (recette + topaze) |
+| ≤ 73 | Stalactite (50), restat (51), 5ᵉ PM, Libération (60), fusil à pompe (63), Saut (70), vie → 1 296 PV (72–73) | — | — | debuff.leek, jump.leek | fait |
+| maintenant | **Plaque de fer** (+50 PV, +40 rés.) — recette possédée | 30 rochers, 50 briques, 20 cailloux, 40 écrous | farmer **+18 briques, +17 écrous** (inventaire 32/50, 23/40 au 2026-12-01) | aucun | prêt (ressources) |
+| 72 | **Kirabo** (composant : +100 PV, +20 force, +30 rés.) | 2 pommes de pin, 1 **topaze**, 1 jus, 10 sable | recette *(parmi les ~17 non identifiées ? à vérifier)*, topaze : 1 gemme turquoise *(topaze ? à vérifier)*, sable 12/10 ✔, jus *(à vérifier)* | aucun | à venir (recette + topaze à confirmer) |
 | 74–91 | **Capital → résistance** (100 cap = +200 rés.) — voir décision D1 | 5 cap/niv | — | aucun | décision |
-| **74** | **Armure** (bouclier absolu 25, 4 tours, 6 PT) | 85 500 | choisir la puce sortante (motivation ou bouclier, à arbitrer avec `leek-strategist`) | déjà dans `planner.leek` / `survival.leek` (SHIELD_CHIPS, DEFENSE_CHIPS) | à venir |
-| **77** | **Éboulement** (rockfall : 173 dégâts, 34,6/PT, 5 PT, portée 5–7, recharge 1) | 97 770 | remplace la **flamme** (24/PT) ; 11 PT = Stalactite + éboulement ≈ 383 | aucun (générique) | à venir |
+| **74** | **Armure** (bouclier absolu 25, 4 tours, 6 PT) — **seulement si D1 = résistance** (sans résistance, 25/coup ne valent ni 6 PT ni 85 500 habs) | 85 500 | si achetée : **sort la flamme** (24/PT, attaque la plus faible) | déjà dans `planner.leek` / `survival.leek` (SHIELD_CHIPS, DEFENSE_CHIPS) | à venir (conditionnel D1) |
+| **77** | **Éboulement** (rockfall : 173 dégâts, 34,6/PT, 5 PT, portée 5–7, recharge 1) | 97 770 | remplace la **flamme** (24/PT), **pas le rocher** (portée min. 5 : le rocher reste indispensable à 2–4 cases). Si l'armure a déjà sorti la flamme : remplace la puce la moins utilisée (**motivation ou bouclier**, à trancher sur données de combat). 11 PT = Stalactite + éboulement ≈ 383. *(La note niv. 70 de build-recommendation disait l'inverse : la roadmap fait foi.)* | aucun (générique) | à venir |
 | 82 | Poire (+2 PT, **−400 PV**) | topaze, aragonite, 20 sable | — | aucun | **non** (−30 % de PV) — revoir après 100 |
 | **85** | **Destructeur** (arme : 160, 26,7/PT, portée 1–6 cercle, −17 force adverse) | 45 320 | remplace le **fusil à pompe** (ligne 1–5, 24,3/PT) → passer le fusil à KrazyKeel | aucun (l'entrave est ignorée par le planificateur, sans gêne) | à venir |
 | 86–94 | Destructeur instable (226 600), lance-flammes (90), Prisme (92, 166 660) | — | — | poison : `planner.leek` | non |
@@ -80,20 +80,20 @@ Le noyau XN (+4 cœurs) reste inutile (~300 k opérations / 1 M), sauf si l'IA a
 → Aucune vente nécessaire. Garder une **réserve ≥ 500 k** pour 100–110 (hache 108 100, Prisme 166 660,
 bulbe rocheux 159 370) et le 3ᵉ poireau.
 
-### 5. Ressources à farmer (écart à l'inventaire du 2026-11-30)
+### 5. Ressources à farmer (écart à l'inventaire du 2026-12-01)
 | Craft | Manque | Où *(d'après build-recommendation.md)* |
 |---|---|---|
-| Plaque de fer | **19 briques, 14 écrous** (+4/+4 si RAM de KrazyKeel) | briques : temple, tournois ; écrous : usine |
-| Kirabo | 1 topaze, 4 sable (+ recette) | sable : désert ; topaze *(source à vérifier)* |
-| Batterie (si recette) | 3 jus (8 requis, 5 en stock), sel, feuille de poireau | jus : 1 chance par poireau tué → BR/éleveur |
-| Limbani | 11 carottes, 9 statuettes, 1 aragonite | *(sources à vérifier)* |
+| Plaque de fer | **18 briques, 17 écrous** (rochers 43/30, cailloux 36/20 ✔) | briques : temple, tournois ; écrous : usine |
+| Kirabo | sable OK (12/10) ; topaze : identifier la gemme turquoise ; recette et jus *(à vérifier)* ; pommes de pin 4/2 ✔ | topaze *(source à vérifier)* |
+| Batterie (si recette — relever les ~17 recettes non identifiées) | jus (8 requis, stock illisible *(à vérifier)*), sel (« tas blanc » ×7 ? *(à vérifier)*), feuilles 4 ✔ | jus : 1 chance par poireau tué → BR/éleveur |
+| Limbani | 10 carottes (8/18), 9 statuettes (1 brune ? *(à vérifier)*), 1 aragonite | *(sources à vérifier)* |
 | Refroidisseur | 2 aquamarines, 28 eau de mer | eau de mer : plage |
 Conflits : **jus de poireau** (Kirabo 1, batterie 8, CD de KrazyKeel 3) ; **sable** (Kirabo 10, CD 4, noyau XN 6) →
 ne crafter ni le noyau XN ni le Morus.
 
 ### 6. Décisions ouvertes
-- **D1 — Capital après 1 300 PV : résistance plutôt que force.** Recommandation : ~12 cap en vie (→ 1 300 PV),
-  puis **100 cap en résistance** (niv. 74–91, +200 rés.), puis force. Pourquoi : la résistance est à 2 pts/cap
+- **D1 — Capital dès le niv. 74 (1 296 PV atteints) : résistance plutôt que force.** Recommandation :
+  **100 cap en résistance** (niv. 74–93, +200 rés.), puis force. **Conditionne l'armure (74).** Pourquoi : la résistance est à 2 pts/cap
   (la force à 1), multiplie bouclier + armure + Solidification (sous Solidification : × 3,9 au lieu de × 2,9),
   et c'est l'écart constaté contre les niv. 72–73. Pas de restat : on investit le nouveau capital.
 - **D2 — 12ᵉ PT** : au niveau 100 (avec les +50), sauf si la **batterie** tombe avant (alors non).
@@ -108,18 +108,18 @@ ne crafter ni le noyau XN ni le Morus.
 ## KrazyKeel
 
 ### 1. État (2026-12-01)
-- **Niveau 14**, rôle : **soutien / tank** (soins + boucliers) ; 47 V / 2 D en solo.
-- 447 PV, force 10, sagesse 70 (soins × 1,7), fréquence 100, 10 PT, **3 PM**, RAM 6, 1 cœur.
-- Arme : pistolet (+ mitraillette ?) ; puces 5/6 : shock, caillou, bandage, casque, protéines (+ glace ?) ;
-  composants : pomme (+ ressort ?). *(équipement du 2026-11-30 à vérifier)* Capital libre *(à vérifier)*.
+- **Niveau 14**, rôle : **soutien / tank** (soins + boucliers) ; 68 V / 0 N / 2 D.
+- 539 PV, force 30, sagesse 70 (soins × 1,7), agilité 40, rés. 0, fréquence 100, 10 PT, **3 PM**, **RAM 10**, 1 cœur.
+- Armes : pistolet, mitraillette. Puces **8/10** : choc, caillou, glace, rocher, bandage, casque, protéines, motivation.
+  Composants 3/8 : pomme, ressort, RAM. Capital libre *(à vérifier)* — conditionne le 4ᵉ PM.
+- **2 emplacements de puce libres : restent vides jusqu'au niv. 16+** (tout le marché ≤ 14 est déjà possédé).
 
 ### 2. Jalons
 | Niv | Quoi | Coût | Prérequis | Code IA | Statut |
 |---|---|---|---|---|---|
-| ≤ 14 | shock, bandage, caillou, pomme, protéines, mitraillette, ressort, casque | — | — | — | fait |
-| **14** | **RAM** (composant, +4 RAM → 10 puces) | 1 lierre, 4 écrous, 4 briques | lierre 4 ✔ (concurrence avec la plaque de fer) | aucun | prêt |
-| 14 | Motivation 3 560, rocher 7 400 | 10 960 | RAM avant (place) | aucun | prêt |
-| **15–16** | **4ᵉ PM** (20 cap) — en éleveur il n'arrive jamais à portée (3 PM) | 20 cap | — | aucun | à venir |
+| ≤ 14 | choc, bandage, caillou, glace, pomme, protéines, mitraillette, ressort, casque, **RAM, motivation, rocher** (2026-12-01) | — | — | — | fait |
+| **15–16** | **4ᵉ PM** (20 cap) — en éleveur il n'arrive jamais à portée (3 PM) | 20 cap | vérifier le capital libre à 14 (si ≥ 10, 20 cap atteints au 16) | aucun | à venir |
+| **16** | **Fusil à pompe** (arme, remplace le **pistolet**) — achat (krazyKlick garde le sien jusqu'au 85) | prix *(à vérifier, `docs/data`)* | — | aucun | à venir |
 | 20 | Soin (cure : 71 PV à sagesse 70) | 3 710 | — | aucun | à venir |
 | 24 / 29 | Éclair 4 890 / flamme 5 560 | 10 450 | — | aucun | à venir |
 | 32 | Connaissance (+250 sagesse 2 tours) | 14 890 | — | **à écrire** : lancer le buff avant les soins (`survival.leek`, BUFF_CHIPS ne contient que la motivation) | à venir |
@@ -134,7 +134,7 @@ ne crafter ni le noyau XN ni le Morus.
 ### 3. Budget habs (niv. 14 → 50) : ≈ **150 k** (motivation, rocher, soin, éclair, flamme, Connaissance, bouclier,
 laser, Solidification, Stalactite). Récupérer fusil à pompe / laser / flamme de krazyKlick quand il les remplace.
 
-### 4. Ressources : RAM (prête) ; CD au niv. 33 (3 jus, 4 sable : réserver après Kirabo/batterie de krazyKlick).
+### 4. Ressources : RAM faite (2026-12-01) ; CD au niv. 33 (3 jus, 4 sable : réserver après Kirabo/batterie de krazyKlick).
 
 ### 5. Décisions ouvertes
 - **D5 — Rôle réel** : il gagne en solo (XP), pas en éleveur (n'arrive pas au contact). Recommandation : **tank-soigneur

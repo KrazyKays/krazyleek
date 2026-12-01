@@ -146,25 +146,123 @@ function jumpReach(entity) {
     return bonus;
 }
 
-function enemyCanReach(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + jumpReach(enemy) + attackRange(enemy);
+// PM supplémentaires d'une puce de bottes disponible (il la lance au début de son tour).
+// Avant le 2026-12-01 : ignorées → attente « hors de portée » inutile contre les poireaux à bottes
+// (SpaceGame 55088275, d2d25 55122110 : il entre à bottes et frappe le premier).
+global BOOTS_MP = [CHIP_LEATHER_BOOTS: 2, CHIP_WINGED_BOOTS: 3, CHIP_SEVEN_LEAGUE_BOOTS: 1]; // sept lieues : à vérifier
+
+function bootsReach(entity) {
+    var bonus = 0;
+    for (var chip : var mp in BOOTS_MP) {
+        if (inArray(getChips(entity), chip) && getCooldown(chip, entity) == 0) bonus = max(bonus, mp);
+    }
+    return bonus;
 }
 
-// L'adversaire va-t-il probablement nous frapper à son prochain tour ? Plus strict que
-// enemyCanReach (marge de 2 cases) : un adversaire tout juste à la limite de portée attend
-// souvent. Sert à déclencher les boucliers au bon moment (combat 54967129 : boucliers lancés
-// à 15 cases au tour 4, expirés au contact au tour 6, défaite à 30 PV près).
-// Déclencheur des boucliers : objets dangereux seulement (pas l'étincelle), sans compter son saut.
-// Les boucliers durent plusieurs tours : les lancer « à la limite » les met en recharge pour le vrai contact
-// (55122147 : Solidification + bouclier à 16 cases au T3, plus rien au contact T5–T7, défaite à 142 PV ;
-// 55122139 : idem au T2).
-function enemyLikelyAttacks(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + threatRange(enemy, 0.5) - 2;
+// Mobilité maximale d'un adversaire à son prochain tour : PM + bottes + saut.
+function enemyMobility(enemy) {
+    return getTotalMP(enemy) + bootsReach(enemy) + jumpReach(enemy);
 }
 
-// Portée dangereuse réelle (objets dangereux + saut) : sert à décider si l'on peut se mettre hors d'atteinte.
+// ---------- Salve adverse (source unique de « peut-il me frapper, et combien ? ») ----------
+// Conseil du 2026-12-01 : plusieurs définitions de la portée adverse (enemyCanReach, enemyLikelyAttacks,
+// enemyThreatReaches, enemyHitProfileAt) faisaient osciller boucliers / attente / repli à chaque correctif.
+// Tout passe désormais par enemySalvoAt ; seules la mobilité et le filtre d'objets changent selon la question.
+
+global DANGEROUS_RATIO = 0.5;  // objet « dangereux » : ≥ 50 % des dégâts/PT de son meilleur objet (écarte l'étincelle, 55121737)
+global LIKELY_MP_MARGIN = 2;   // boucliers : il doit pouvoir frapper avec 2 PM de marge, sans saut ni bottes (55122147, 55122139)
+global SHIELD_MIN_SALVO = 60;  // boucliers inutiles contre une salve plus faible (build poison sans force, 54978580)
+
+global SALVO_CACHE = [:]; // entité → [tour, objets offensifs, meilleur dégâts/PT]
+
+// Objets offensifs d'une entité (calculés une fois par tour) :
+// [dégâts/PT, coût, utilisations max, coups par utilisation, dégâts moyens par coup, portée max + zone].
+function offensiveItems(entity) {
+    var cached = SALVO_CACHE[entity];
+    if (cached != null && cached[0] == getTurn()) return cached;
+    var mult = 1 + getStrength(entity) / 100;
+    var tp = getTotalTP(entity);
+    var items = [];
+    var best = 0;
+    for (var w in getWeapons(entity)) {
+        var wd = WEAPON_DATA[w];
+        if (wd == null || wd[I_DMG] <= 0) continue;
+        var uses = floor(tp / wd[I_COST]);
+        if (wd[I_USES] > 0) uses = min(uses, wd[I_USES]);
+        var hits = max(1, wd[I_HITS]);
+        push(items, [wd[I_DMG] / wd[I_COST], wd[I_COST], uses, hits, wd[I_DMG] / hits * mult, wd[I_MAX] + areaRadius(wd[I_AREA])]);
+        best = max(best, wd[I_DMG] / wd[I_COST]);
+    }
+    for (var c in getChips(entity)) {
+        var cd = CHIP_DATA[c];
+        if (cd == null || cd[I_DMG] <= 0) continue;
+        var uses = floor(tp / cd[I_COST]);
+        if (cd[I_CD] > 0) uses = min(uses, 1);
+        if (cd[I_USES] > 0) uses = min(uses, cd[I_USES]);
+        var hits = max(1, cd[I_HITS]);
+        push(items, [cd[I_DMG] / cd[I_COST], cd[I_COST], uses, hits, cd[I_DMG] / hits * mult, cd[I_MAX] + areaRadius(cd[I_AREA])]);
+        best = max(best, cd[I_DMG] / cd[I_COST]);
+    }
+    cached = [getTurn(), items, best];
+    SALVO_CACHE[entity] = cached;
+    return cached;
+}
+
+// Salve d'un tour de `enemy` sur `cell` : [coups, dégâts moyens par coup, dégâts totaux].
+// Objets retenus : ceux qui atteignent `cell` avec `mobility` cases de déplacement (cell == null : tous),
+// et dont les dégâts/PT valent au moins `minRatio` × son meilleur objet. Glouton par dégâts/PT sur ses PT.
+// Avant (un seul objet compté) : un build multi-puces (571 dégâts en un tour, 55122115) était sous-estimé.
+function enemySalvoAt(enemy, cell, mobility, minRatio) {
+    var info = offensiveItems(enemy);
+    var dist = cell == null ? 0 : getCellDistance(getCell(enemy), cell);
+    var usable = [];
+    for (var it in info[1]) {
+        if (it[0] < info[2] * minRatio) continue;
+        if (cell != null && dist > mobility + it[5]) continue;
+        push(usable, [it[0], it[1], it[2], it[3], it[4]]); // copie : le glouton décrémente les utilisations
+    }
+    var hits = 0;
+    var total = 0;
+    var left = getTotalTP(enemy);
+    var guard = 0;
+    while (left > 0 && guard < 20) {
+        guard++;
+        var bestIdx = -1;
+        for (var i = 0; i < count(usable); i++) {
+            if (usable[i][2] <= 0 || usable[i][1] > left) continue;
+            if (bestIdx < 0 || usable[i][0] > usable[bestIdx][0]) bestIdx = i;
+        }
+        if (bestIdx < 0) break;
+        left -= usable[bestIdx][1];
+        usable[bestIdx][2]--;
+        hits += usable[bestIdx][3];
+        total += usable[bestIdx][3] * usable[bestIdx][4];
+    }
+    return hits == 0 ? [0, 0, 0] : [hits, total / hits, total];
+}
+
+// Dégâts qu'il peut nous infliger sur `cell` à son prochain tour (objets dangereux, mobilité maximale).
+function enemyDamageAt(enemy, cell) {
+    return enemySalvoAt(enemy, cell, enemyMobility(enemy), DANGEROUS_RATIO)[2];
+}
+
+// « Suis-je à l'abri sur cette case ? » : attente, fuite, couverture, repli (canEscape, holdOutsideReach,
+// retreatScore, main.leek). Objets dangereux + PM + bottes + saut.
 function enemyThreatReaches(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + jumpReach(enemy) + threatRange(enemy, 0.5);
+    return enemyDamageAt(enemy, cell) > 0;
+}
+
+// Portée la plus large (tous objets, étincelle comprise) : seulement pour compter les menaces secondaires
+// en équipe (otherThreats). Ne pas l'utiliser pour décider d'attendre ou de se protéger.
+function enemyCanReach(enemy, cell) {
+    return getCellDistance(getCell(enemy), cell) <= enemyMobility(enemy) + attackRange(enemy);
+}
+
+// Déclencheur des boucliers : va-t-il PROBABLEMENT nous frapper fort à son prochain tour ?
+// Plus strict que enemyThreatReaches (PM − 2, sans saut ni bottes) : les boucliers durent plusieurs tours,
+// les lancer « à la limite » les met en recharge pour le vrai contact (54967129, 55122147, 55122139).
+function enemyLikelyAttacks(enemy, cell) {
+    return enemySalvoAt(enemy, cell, getTotalMP(enemy) - LIKELY_MP_MARGIN, DANGEROUS_RATIO)[2] >= SHIELD_MIN_SALVO;
 }
 
 // Le combat commence-t-il d'ici un tour ? (pour les buffs de plusieurs tours, ex. motivation)
@@ -221,6 +319,8 @@ function canEscape(enemy) {
 // (combats 54977259 et 54977555 : bouclier 63–129 par coup après Solidification.)
 function shouldWaitOutShield(target, plannedDamage) {
     if (getAbsoluteShield(target) < 40) return false;
+    // Soigneur blessé : chaque tour d'attente lui rend des PV (même règle que holdOutsideReach, 55121979).
+    if (hasHealing(target) && getLife(target) < getTotalLife(target)) return false;
     var turnsLeft = absoluteShieldTurnsLeft(target);
     if (turnsLeft <= 0 || turnsLeft > 2) return false;
     if (plannedDamage >= getLife(target)) return false; // un kill reste un kill

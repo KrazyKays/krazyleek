@@ -72,3 +72,6 @@
 - **Outil d'analyse — distance sur la grille** : la carte n'est pas un réseau infini. Les lignes alternent `width` et
   `width - 1` cases ; résoudre `id = 18x + 17y` sans bornes « fait le tour » (cases 210 et 122 : 5 au lieu de 34).
   `tools/analyze_fight.py` utilise `cell_xy` depuis le 2026-12-01 ; notes antérieures : distances > 10 à reprendre.
+- **Mobilité adverse** : `getTotalMP(enemy)` ne compte pas des bottes non lancées. Utiliser `enemyMobility`
+  (PM + bottes + saut) pour toute question de portée adverse ; et passer par `enemySalvoAt` plutôt que d'écrire
+  un nouveau test de distance (cf. conseil du 2026-12-01).

@@ -116,7 +116,7 @@ function holdOutsideReach(target) {
     var foeRange = threatRange(target, 0.5);
     if (attackRange(getEntity()) + getMP() <= foeRange) return false;
     var targetCell = getCell(target);
-    var foeReach = getTotalMP(target) + jumpReach(target) + foeRange;
+    var foeReach = enemyMobility(target) + foeRange; // PM + bottes + saut, comme enemyThreatReaches
     // Encore loin : on ne peut pas entrer dans sa portée ce tour → approche normale par le vrai chemin
     // (combat 54994330 : choix « à vol d'oiseau » à 16 cases, bloqué par les murs 2 tours de suite).
     if (getCellDistance(getCell(), targetCell) > foeReach + getMP()) return false;
@@ -130,7 +130,7 @@ function holdOutsideReach(target) {
             closest = entry[0];
             closestDist = d;
         }
-        if (getCellDistance(targetCell, entry[0]) <= foeReach) continue;
+        if (enemyThreatReaches(target, entry[0])) continue; // même définition que canEscape
         if (best == null || d < bestDist) {
             best = entry[0];
             bestDist = d;

@@ -151,66 +151,13 @@ function unshieldedPotential(target) {
     return value;
 }
 
-// Profil de frappe directe de l'adversaire sur un tour : [nombre de coups, dégâts moyens par coup],
-// pour l'objet qui fait le plus de dégâts directs par tour (répété autant que ses PT le permettent).
+// Profil de frappe directe de l'adversaire sur un tour : [nombre de coups, dégâts moyens par coup].
+// Tous ses objets (étincelle comprise : chaque coup consomme du bouclier), mobilité maximale (PM + bottes + saut).
 // Les boucliers absolus ne réduisent que les dégâts directs, et au plus de la valeur du coup :
-// contre un poireau poison à 0 de force (combat 54978580), ils ne valent rien.
-function enemyHitProfile(enemy) {
-    return enemyHitProfileAt(enemy, null);
-}
-
-// Même calcul, mais seulement avec les objets qui peuvent atteindre `cell` au prochain tour
-// (PM + portée + zone). Avant : la portée de l'étincelle (10) déclenchait la menace, puis on comptait
-// la rafale du fusil à pompe (portée 5) → Solidification + bouclier lancés à 15 cases (55121641, 55121627).
+// contre un poireau poison à 0 de force (combat 54978580), ils ne valent rien. Calcul : enemySalvoAt (threat.leek).
 function enemyHitProfileAt(enemy, cell) {
-    var dist = cell == null ? 0 : getCellDistance(getCell(enemy), cell);
-    var mp = getTotalMP(enemy) + jumpReach(enemy); // le saut adverse allonge sa portée (Casipery, 55122115)
-    var tp = getTotalTP(enemy);
-    var mult = 1 + getStrength(enemy) / 100;
-    // Objets qui atteignent la case : [dégâts par PT, coût, utilisations max, coups par utilisation, dégâts par coup].
-    // Avant : un seul objet (le meilleur) était compté ; un build multi-puces (flamme + rocher + Stalactite,
-    // 571 dégâts en un tour) était sous-estimé de moitié → boucliers jamais lancés.
-    var items = [];
-    for (var w in getWeapons(enemy)) {
-        var wd = WEAPON_DATA[w];
-        if (wd == null || wd[I_DMG] <= 0) continue;
-        if (dist > mp + wd[I_MAX] + areaRadius(wd[I_AREA])) continue;
-        var uses = floor(tp / wd[I_COST]);
-        if (wd[I_USES] > 0) uses = min(uses, wd[I_USES]);
-        push(items, [wd[I_DMG] / wd[I_COST], wd[I_COST], uses, max(1, wd[I_HITS]), wd[I_DMG] / max(1, wd[I_HITS]) * mult]);
-    }
-    for (var c in getChips(enemy)) {
-        var cd = CHIP_DATA[c];
-        if (cd == null || cd[I_DMG] <= 0) continue;
-        if (dist > mp + cd[I_MAX] + areaRadius(cd[I_AREA])) continue;
-        var uses = floor(tp / cd[I_COST]);
-        if (cd[I_CD] > 0) uses = min(uses, 1);
-        if (cd[I_USES] > 0) uses = min(uses, cd[I_USES]);
-        push(items, [cd[I_DMG] / cd[I_COST], cd[I_COST], uses, max(1, cd[I_HITS]), cd[I_DMG] / max(1, cd[I_HITS]) * mult]);
-    }
-    // Glouton par dégâts/PT (≤ 10 objets, quelques itérations) : approximation de sa salve d'un tour.
-    var hits = 0;
-    var total = 0;
-    var left = tp;
-    var guard = 0;
-    while (left > 0 && guard < 20) {
-        guard++;
-        var bestIdx = -1;
-        for (var i = 0; i < count(items); i++) {
-            if (items[i][2] <= 0 || items[i][1] > left) continue;
-            if (bestIdx < 0 || items[i][0] > items[bestIdx][0]) bestIdx = i;
-        }
-        if (bestIdx < 0) break;
-        left -= items[bestIdx][1];
-        items[bestIdx][2]--;
-        hits += items[bestIdx][3];
-        total += items[bestIdx][3] * items[bestIdx][4];
-    }
-    return hits == 0 ? [0, 0] : [hits, total / hits];
-}
-
-function estimatedEnemyHits(enemy) {
-    return enemyHitProfile(enemy)[0];
+    var salvo = enemySalvoAt(enemy, cell, enemyMobility(enemy), 0);
+    return [salvo[0], salvo[1]];
 }
 
 // Puces sur soi utilisables maintenant :

@@ -317,3 +317,12 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - À venir : Armure (74, bouclier 25 sur 4 tours, 6 PT : non) ; Épée (75, corps à corps : non) ;
   **Éboulement (77, 97 770 habs, ≈ 173 dégâts, 34,6/PT, portée 5–7) → remplace le rocher** ;
   Kirabo (72, composant +100 PV +20 force +30 résistance : topaze manquante) ; Vaccin (80) : non.
+
+## Niveau 80 (krazyKlick, 2026-12-02)
+- PV ≈ 1 300 atteints : seuil où la vie cesse d'être plus rentable que la force → **capital en force** désormais
+  (force 220 inchangée depuis le niveau 51 ; adversaires niv. 72–73 à 280+).
+- **Éboulement (77, 97 770 habs)** à la place du rocher si pas encore fait : ≈ 173 dégâts (34,6/PT) contre 123.
+- Composants : 3 emplacements libres → plaque de fer (+40 rés., +50 PV), Kirabo (+100 PV, +20 force, +30 rés.),
+  Noyer/Walnut (79 : +80 PV, +30 sagesse, +1 RAM ; 30 jus de poireau).
+- Vaccin (80) : non (≈ 56 PV/tour sur 3 tours pour 6 PT avec 40 sagesse, moins rentable qu'une attaque).
+- À venir : Destructeur (85, arme 6 PT, 26,7/PT + entrave force) à comparer au fusil à pompe.

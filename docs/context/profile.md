@@ -13,7 +13,7 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 71
+### krazyKlick — niveau 80
 
 Stats au niveau 51 (après restat, 2026-11-28) :
 
@@ -30,6 +30,8 @@ Stats au niveau 51 (après restat, 2026-11-28) :
 - Niveau 68 (2026-11-29) : 1 181 PV
 - Niveau 70 (2026-11-30) : capital en vie (objectif ~1 300 PV puis force) ; **Saut** équipé à la place de l'étincelle
 - Niveau 71 (2026-11-30) : 1 250 PV
+- **Niveau 80 (2026-12-02, capture)** : 1 317 PV, force 220, sagesse 40, agilité 40, **résistance 70** (origine à confirmer),
+  fréquence 140, PT 11, PM 5, RAM 10, 1 cœur ; 467 V / 2 N / 124 D, talent 669. Composants 5/8.
 - Bottes en cuir à la place du bulbe chétif depuis le 2026-11-28 (test contre les kiteurs)
 - Emplacements : **2 armes**, **10 puces** (RAM 10), jusqu'à 8 composants
 - Armes : laser, fusil à pompe (mitraillette retirée au niv. 63)

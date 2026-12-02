@@ -46,6 +46,7 @@ function tryJumpAttack(target) {
     var buffs = availableSelfBuffs(target);
     var startOps = getOperations();
 
+    var weight = dangerWeight();
     var best = null;
     var bestScore = 0;
     var landings = jumpLandings(targetCell, attackRange(getEntity()));
@@ -58,7 +59,10 @@ function tryJumpAttack(target) {
         if (danger >= getLife()) continue;
         var plan = planFrom(cell, target, tpAfter, buffs);
         if (plan[1] < potential * JUMP_MIN_RATIO) continue; // pas assez de dégâts pour 4 PT
-        var score = plan[0] - start[1] * 0.5 - danger;
+        // Danger de la case d'atterrissage (lib/danger.leek) : à dégâts proches, atterrir hors de sa salve.
+        // Estimation prudente : on pourra encore marcher après l'attaque avec les PM restants.
+        var landingDanger = cellDanger(cell, plan[1] >= getLife(target) ? target : null);
+        var score = plan[0] - start[1] * 0.5 - weight * landingDanger;
         if (best == null || score > bestScore) {
             best = [cell, start[0], plan[1]];
             bestScore = score;

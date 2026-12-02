@@ -4,6 +4,7 @@
 // officielles (lib/items.leek), choisit la case et la combinaison d'attaques qui font le plus
 // de dégâts ce tour, puis se met à couvert avec les PM restants.
 // Hors de portée : marche vers la position d'attaque la plus proche (contourne les murs).
+// Case d'attaque et repli : score net = dégâts infligés − dégâts attendus au prochain tour (lib/danger.leek).
 // Coffres : jamais touchés (ni directement ni par une zone), évités s'ils sont réveillés,
 // achevés seulement si c'est possible dans le tour.
 // =============================================================
@@ -19,6 +20,7 @@ include("lib/movement.leek");
 include("lib/summons.leek");
 include("lib/debuff.leek");
 include("lib/jump.leek");
+include("lib/danger.leek");
 
 refreshTeam(); // équipe : liste des alliés (vide en solo → aucun changement de comportement)
 var target = chooseTarget();
@@ -126,7 +128,9 @@ if (target != null) {
             // d'une position de tir pour le tour suivant (combat 54978831 : resté sur place au T2,
             // aucune case de tir atteignable au T3 → 13 PT perdus, défaite à 20 PV près).
             approachAttackPosition(target);
-        } else if (attackTarget == target && attack[2][1] < potential * 0.6) {
+        } else if (attackTarget == target && attack[2][1] < potential * 0.6 && attack[3] < potential * 0.6) {
+            // Attaque faible faute de mieux ce tour (pas une case plus sûre choisie exprès) : se rapprocher
+            // d'une position forte pour le tour suivant.
             advanceTowardStrongPositions(target);
         } else {
             retreatFrom(target);

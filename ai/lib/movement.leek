@@ -166,20 +166,17 @@ function approachAttackPosition(target) {
 }
 
 // Après l'attaque : se replier seulement si c'est utile, sans perdre l'initiative.
-// Priorités pour chaque case atteignable (case actuelle incluse) :
-//  1. hors de portée de l'adversaire à son prochain tour (+100) ;
-//  2. assez proche pour pouvoir encore attaquer au tour suivant (+50) ;
-//  3. hors de sa ligne de vue (+10), loin des coffres réveillés, peu de PM dépensés.
-// Si l'adversaire nous atteint de partout, on reste à portée de tir au lieu de fuir
+// Score de chaque case atteignable (case actuelle incluse), en PV :
+//  − poids × dégâts que les adversaires peuvent nous y infliger au prochain tour (lib/danger.leek,
+//    gradué : sortir de la portée de son fusil vaut plus que sortir de celle de son étincelle) ;
+//  + 30 % de notre potentiel si l'on peut encore attaquer au tour suivant depuis cette case ;
+//  + 10 hors de sa ligne de vue, − 0,5 par PM dépensé.
+// Si l'adversaire nous atteint de partout avec la même salve, on reste à portée de tir au lieu de fuir
 // (combat 54966751 : fuir 3 cases puis revenir = une attaque tous les deux tours).
-function retreatScore(cell, pathLen, target, myReach) {
-    var targetCell = getCell(target);
-    var score = 0;
-    if (!enemyCanReach(target, cell)) score += 100;
-    if (getCellDistance(cell, targetCell) <= myReach) score += 50;
+function retreatScore(cell, pathLen, target, myReach, weight, keepThreat) {
+    var score = -weight * cellDanger(cell, null);
+    if (getCellDistance(cell, getCell(target)) <= myReach) score += keepThreat;
     if (!exposedTo(cell, target)) score += 10;
-    score -= chestDangerAt(cell) / 5;
-    score -= otherThreats(cell, target) * 30; // équipe : autres adversaires à portée (0 en solo)
     score -= pathLen * 0.5;
     return score;
 }
@@ -188,10 +185,12 @@ function retreatFrom(target) {
     if (getMP() <= 0) return;
     if (isStuck()) return; // en boucle : ne pas reculer, rester au contact
     var myReach = attackRange(getEntity()) + getTotalMP();
+    var weight = dangerWeight();
+    var keepThreat = 0.3 * potentialDamage(target);
     var best = null;
     var bestScore = 0;
     for (var entry in reachableCells(getMP())) {
-        var score = retreatScore(entry[0], entry[1], target, myReach);
+        var score = retreatScore(entry[0], entry[1], target, myReach, weight, keepThreat);
         if (best == null || score > bestScore) {
             best = entry[0];
             bestScore = score;

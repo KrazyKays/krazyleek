@@ -302,27 +302,39 @@ function planFrom(from, target, tp, buffs) {
     return plan == null ? [0, 0, [], []] : plan;
 }
 
-// Choisit la meilleure case d'attaque : [case, coûtPM, plan] ou null si aucune attaque possible.
+// Choisit la meilleure case d'attaque : [case, coûtPM, plan, meilleursDégâtsBruts] ou null si aucune
+// attaque possible. meilleursDégâtsBruts = dégâts max parmi toutes les cases (sans tenir compte du danger).
+// Score net : valeur du plan − poids × danger de la case la plus sûre atteignable APRÈS l'attaque avec les
+// PM restants (lib/danger.leek). À dégâts proches, on préfère la case qui laisse un repli hors de sa salve.
 function chooseAttackCell(target) {
     var tp = getTP();
+    var mp = getMP();
     var best = null;
     var bestScore = 0;
+    var bestRaw = 0;
     var buffs = availableSelfBuffs(target);
-    for (var entry in reachableCells(getMP())) {
+    var reach = reachableCells(mp);
+    var weight = dangerWeight();
+    var map = null;       // danger si la cible survit (calculé au premier plan valable)
+    var mapIfKill = null; // danger si on tue la cible ce tour (elle ne nous frappera plus)
+    for (var entry in reach) {
         var plan = planFrom(entry[0], target, tp, buffs);
         // Un plan vaut s'il fait des dégâts OU s'il lance des puces sur soi rentables (boucliers…).
         // Avant : un plan « Solidification + Bouclier sans dégâts » était jeté → tour vide (54977580).
         if (plan[1] <= 0 && count(plan[3]) == 0) continue;
-        // À dégâts égaux, préférer la case qui garde des PM pour se replier ;
-        // retirer les dégâts qu'on prendrait d'un coffre réveillé sur cette case.
-        var danger = chestDangerAt(entry[0]);
-        if (danger >= getLife()) continue; // case mortelle : jamais
-        var score = plan[0] - entry[1] * 0.5 - danger;
+        if (chestDangerAt(entry[0]) >= getLife()) continue; // case mortelle (coffre réveillé) : jamais
+        var kills = plan[1] >= getLife(target);
+        if (kills && mapIfKill == null) mapIfKill = dangerMap(reach, target);
+        if (!kills && map == null) map = dangerMap(reach, null);
+        var after = safestDangerAfter(entry[0], mp - entry[1], kills ? mapIfKill : map);
+        var score = plan[0] - entry[1] * 0.5 - weight * after;
+        bestRaw = max(bestRaw, plan[1]);
         if (best == null || score > bestScore) {
-            best = [entry[0], entry[1], plan];
+            best = [entry[0], entry[1], plan, 0];
             bestScore = score;
         }
     }
+    if (best != null) best[3] = bestRaw;
     return best;
 }
 

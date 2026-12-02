@@ -65,3 +65,8 @@
 - **Différer un plan défensif** n'a de sens que si on peut sortir de sa portée (`canEscape`), sinon boucliers d'abord.
 - **Définitions de portée incohérentes** : « peut-on fuir ? » (portée max) et « faut-il attendre ? » (portée dangereuse)
   doivent utiliser la même mesure, sinon boucliers lancés puis recul (55122139). Voir `enemyThreatReaches`.
+- **Choix de case sur nos seuls dégâts** : la case d'attaque était choisie uniquement sur les dégâts infligés et le repli
+  était binaire (« il m'atteint / il ne m'atteint pas »). Depuis le 2026-12-02 : score net = dégâts infligés − poids ×
+  dégâts attendus de sa salve au prochain tour, en comptant le repli possible avec les PM restants (`lib/danger.leek`).
+  Conséquence : après une attaque volontairement moins forte (case plus sûre), ne pas « avancer vers une position
+  forte » (`main.leek` compare aussi `attack[3]`, les meilleurs dégâts bruts du tour).

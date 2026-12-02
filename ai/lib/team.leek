@@ -86,16 +86,4 @@ function healAllies() {
         if (best != null) useChip(chip, best);
     }
 }
-
-// ---------- Menace de plusieurs adversaires ----------
-
-// Nombre d'adversaires (poireaux) autres que `target` capables de frapper `cell` au prochain tour.
-function otherThreats(cell, target) {
-    if (!inTeamFight()) return 0;
-    var n = 0;
-    for (var enemy in getAliveEnemies()) {
-        if (enemy == target || isSummon(enemy) || getType(enemy) == ENTITY_CHEST) continue;
-        if (enemyCanReach(enemy, cell)) n++;
-    }
-    return n;
-}
+// Menace de plusieurs adversaires : voir cellDanger (lib/danger.leek), qui additionne tous les ennemis.

@@ -1,0 +1,75 @@
+// Carte de danger : dégâts que les adversaires peuvent nous infliger à leur prochain tour si l'on
+// termine notre tour sur une case donnée (salve complète des objets qui atteignent la case, PM et saut
+// compris, moins nos boucliers actuels).
+// Sert à choisir la case d'attaque (en comptant le repli possible avec les PM restants) et la case de
+// repli : score = dégâts infligés − poids × dégâts attendus, au lieu de « il m'atteint / il ne m'atteint pas ».
+// Dépend de lib/planner.leek (enemyHitProfileAt) et lib/threat.leek (chestDangerAt, isChest).
+
+// Profils de frappe adverses mis en cache pour le tour : ils ne dépendent que de l'ennemi et de la distance.
+global DANGER_PROFILE_CACHE = [:];
+global DANGER_CACHE_TURN = -1;
+
+// [coups, dégâts par coup] de `enemy` contre `cell` à son prochain tour (cache par tour).
+function cachedHitProfile(enemy, cell) {
+    if (DANGER_CACHE_TURN != getTurn()) {
+        DANGER_PROFILE_CACHE = [:];
+        DANGER_CACHE_TURN = getTurn();
+    }
+    var key = enemy * 1000 + getCellDistance(getCell(enemy), cell);
+    var profile = DANGER_PROFILE_CACHE[key];
+    if (profile == null) {
+        profile = enemyHitProfileAt(enemy, cell);
+        DANGER_PROFILE_CACHE[key] = profile;
+    }
+    return profile;
+}
+
+// Dégâts attendus de `enemy` sur `cell`, après nos boucliers actuels (relatif puis absolu, par coup).
+// Les boucliers sont lus à chaque appel (pas dans le cache) : ceux lancés pendant le tour comptent.
+function incomingDamageAt(enemy, cell) {
+    var profile = cachedHitProfile(enemy, cell);
+    if (profile[0] <= 0) return 0;
+    var me = getEntity();
+    var perHit = max(0, profile[1] * (1 - getRelativeShield(me) / 100) - getAbsoluteShield(me));
+    return profile[0] * perHit;
+}
+
+// Danger total d'une case : tous les adversaires vivants (invocations comprises) sauf `ignored`
+// (la cible qu'on va tuer ce tour, ou null), plus les coffres réveillés.
+function cellDanger(cell, ignored) {
+    var total = chestDangerAt(cell);
+    for (var enemy in getAliveEnemies()) {
+        if (enemy == ignored || isChest(enemy)) continue;
+        total += incomingDamageAt(enemy, cell);
+    }
+    return total;
+}
+
+// Poids d'un PV perdu par rapport à un PV infligé (course aux PV) : PV adverses / nos PV.
+// Borné à [0,5 ; 2] pour ne pas rendre l'IA passive quand elle est en retard aux PV.
+function dangerWeight() {
+    var foes = 0;
+    for (var enemy in getAliveEnemies()) {
+        if (!isChest(enemy) && !isSummon(enemy)) foes += getLife(enemy);
+    }
+    return min(2, max(0.5, foes / max(1, getLife())));
+}
+
+// Danger de chaque case atteignable : [[case, coûtEnPM, danger]], trié par danger croissant
+// (safestDangerAfter s'arrête à la première case accessible : peu d'opérations en pratique).
+function dangerMap(reach, ignored) {
+    var result = [];
+    for (var entry in reach) push(result, [entry[0], entry[1], cellDanger(entry[0], ignored)]);
+    return arraySort(result, function(a, b) { return a[2] < b[2] ? -1 : (a[2] > b[2] ? 1 : 0); });
+}
+
+// Danger minimal qu'on peut atteindre en partant de `from` avec `mpLeft` PM (après l'attaque).
+// Approximation : une case de la carte compte si elle est à ≤ mpLeft cases (Manhattan) de `from` ;
+// le vrai chemin est calculé ensuite par retreatFrom.
+// `map` est trié par danger croissant : la première case accessible est la plus sûre.
+function safestDangerAfter(from, mpLeft, map) {
+    for (var entry in map) {
+        if (getCellDistance(from, entry[0]) <= mpLeft) return entry[2];
+    }
+    return 0; // impossible : `from` fait partie de la carte (distance 0)
+}

@@ -315,14 +315,29 @@ function chooseAttackCell(target) {
     var buffs = availableSelfBuffs(target);
     var reach = reachableCells(mp);
     var weight = dangerWeight();
-    var map = null;       // danger si la cible survit (calculé au premier plan valable)
+    var map = null;       // danger si la cible survit (calculé au premier plan offensif)
     var mapIfKill = null; // danger si on tue la cible ce tour (elle ne nous frappera plus)
+    // Le danger ne départage que les plans OFFENSIFS. Un plan purement défensif (boucliers) est suivi d'une
+    // approche (main.leek) : lui compter le repli le plus sûr le favorisait à tort (55197338 T9 : bouclier
+    // à 10 cases au lieu d'attaquer, puis 5 PM d'avance, 7 PT perdus). Offensif contre défensif : comparaison
+    // brute des valeurs de plan, comme avant.
+    var defensive = null;
+    var defensiveScore = 0;
+    var bestValue = 0; // valeur brute (plan[0]) du meilleur plan offensif retenu
     for (var entry in reach) {
         var plan = planFrom(entry[0], target, tp, buffs);
         // Un plan vaut s'il fait des dégâts OU s'il lance des puces sur soi rentables (boucliers…).
         // Avant : un plan « Solidification + Bouclier sans dégâts » était jeté → tour vide (54977580).
         if (plan[1] <= 0 && count(plan[3]) == 0) continue;
         if (chestDangerAt(entry[0]) >= getLife()) continue; // case mortelle (coffre réveillé) : jamais
+        if (plan[1] <= 0) {
+            var dScore = plan[0] - entry[1] * 0.5;
+            if (defensive == null || dScore > defensiveScore) {
+                defensive = [entry[0], entry[1], plan, 0];
+                defensiveScore = dScore;
+            }
+            continue;
+        }
         var kills = plan[1] >= getLife(target);
         if (kills && mapIfKill == null) mapIfKill = dangerMap(reach, target);
         if (!kills && map == null) map = dangerMap(reach, null);
@@ -332,8 +347,10 @@ function chooseAttackCell(target) {
         if (best == null || score > bestScore) {
             best = [entry[0], entry[1], plan, 0];
             bestScore = score;
+            bestValue = plan[0] - entry[1] * 0.5;
         }
     }
+    if (defensive != null && (best == null || defensiveScore > bestValue)) best = defensive;
     if (best != null) best[3] = bestRaw;
     return best;
 }

@@ -128,6 +128,17 @@ if (target != null) {
             // d'une position de tir pour le tour suivant (combat 54978831 : resté sur place au T2,
             // aucune case de tir atteignable au T3 → 13 PT perdus, défaite à 20 PV près).
             approachAttackPosition(target);
+            // Arrivé à portée avec des PT : frapper (55197338 T9 : bouclier, 5 PM d'avance jusqu'à 7 cases,
+            // 7 PT inutilisés).
+            if (getTP() > 0 && isAlive(target)) {
+                var late = chooseAttackCell(target);
+                if (late != null && late[2][1] > 0) {
+                    debug("[plan] après l'approche : on frappe pour " + round(late[2][1]));
+                    if (late[0] != getCell()) moveTowardCell(late[0]);
+                    executePlan(late[2], target);
+                    dealtDamage = true;
+                }
+            }
         } else if (attackTarget == target && attack[2][1] < potential * 0.6 && attack[3] < potential * 0.6) {
             // Attaque faible faute de mieux ce tour (pas une case plus sûre choisie exprès) : se rapprocher
             // d'une position forte pour le tour suivant.

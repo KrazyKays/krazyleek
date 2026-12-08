@@ -19,8 +19,8 @@
 fréquence 140, PT 11, PM 5, RAM 10, 1 cœur, **50 capital libre**. Bilan : 549 V / 7 N / 192 D.
 Talent 495 (+182), en baisse depuis le 5 déc. (≈ 655 → 495).
 - Armes **2/3** (3ᵉ emplacement débloqué) : fusil à pompe, laser.
-- Puces 10/10 (lecture des icônes, à confirmer) : rocher, éclair, flamme, Stalactite, bouclier,
-  Solidification, protéines, motivation, Libération, Saut — a priori inchangées depuis le niv. 70.
+- Puces 10/10 (2026-12-08) : rocher, éclair, flamme, Stalactite, bouclier, **Armure**, protéines,
+  Solidification, Libération, Saut (la motivation a été retirée au profit de l'Armure).
 - Composants 5/8 : ressort, pomme, RAM, ventilateur, CD.
 - 3ᵉ poireau : **débloqué** (un poireau a atteint le niveau 100).
 
@@ -58,8 +58,8 @@ Stats au niveau 51 (après restat, 2026-11-28) :
 ### KrazyKeel — niveau 47 (créé le 2026-11-27, 10 000 habs)
 - **Au niveau 47 (capture du 2026-12-08)** : 1 058 PV, force 120, sagesse 100, agilité 40, résistance 0,
   fréquence 100, PT 10, PM 3, RAM 10, 1 cœur, 0 capital libre. Bilan : 233 V / 1 N / 37 D. Talent 447 (+324).
-- Armes 2/2 : pistolet, mitraillette (à confirmer). Puces 10/10 (icônes, à confirmer) : choc, caillou, glace,
-  rocher, 1 puce de dégâts rouge (goutte ?), soin, casque, protéines, 1 buff bleu, bottes.
+- Armes 2/2 : pistolet, mitraillette (à confirmer). Puces 10/10 (2026-12-08) : choc, caillou, glace, rocher,
+  étincelle, **bandage** (pas la puce soin, non achetée), casque, protéines, motivation, bottes.
   Composants 3/8 : pomme, ressort, RAM.
 
 Historique :
@@ -70,6 +70,10 @@ Historique :
 - 2026-11-30 : mitraillette, ressort, glace ; niv. 14 après 20 victoires. Conseil : crafter la RAM, acheter
   sa propre motivation (3 560 habs) et le rocher (7 400 habs), ne pas déséquiper krazyKlick.
 - IA : même `ai/main.leek` (générique).
+
+## Puces en réserve (2026-12-08, non équipées)
+**Iceberg**, **Éboulement**, motivation (2ᵉ exemplaire), Tranquillisant, Blindage, bulbe chétif.
+Exemplaires possédés en double : rocher, protéines, motivation (un exemplaire = un seul poireau).
 
 ## Inventaire (2026-11-30, capture)
 Ressources : écrous 26, briques 31, glaçons 30, cailloux 33, rochers 38, branches 26, sable 6, jus de poireau 5,

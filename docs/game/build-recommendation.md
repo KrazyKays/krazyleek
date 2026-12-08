@@ -362,3 +362,14 @@ Prochain palier : Férocité (107), hache (110, corps à corps : non).
 - Soutien : **Goutte** (56, soin 85 à sagesse 100) en plus du soin ; Solidification (40) si une place se libère.
 - Capital des prochains niveaux : **vie** jusqu'à ~1 300 PV, puis force (force 120 : 2 points/capital jusqu'à +200).
 - Arme : le **laser** (38, 12 120 habs, 18,7/PT à force 120, portée 2–9) peut remplacer le pistolet.
+
+## Puces des deux poireaux (2026-12-08, avec l'inventaire)
+Iceberg et Éboulement déjà achetés (en réserve). Un exemplaire de puce ne s'équipe que sur un poireau.
+- **krazyKlick** : Iceberg, Éboulement, Stalactite, éclair, protéines, bouclier, Armure, Solidification,
+  Libération, Saut. Sortent : **rocher, flamme** (24/PT). Armure gardée : résistance 200 → ≈ 75 de bouclier
+  par coup pendant 4 tours. Motivation non : +2 PT pendant 3 tours pour 4 PT et une recharge de 6.
+- **KrazyKeel** : la **flamme** de krazyKlick remplace la **glace** (16,5 contre 10 dégâts/PT à force 120).
+  Achats bon marché : **soin** (3 710 habs, ≈ 84 PV à sagesse 100) à la place du **choc** ;
+  **bouclier** (13 850 habs) à la place de l'**étincelle** quand les habs le permettent.
+- Réserve à revendre ou garder : rocher en trop, glace, Tranquillisant (sans magie : vol de PT faible),
+  Blindage (+25–30 PV max pour 5 PT), bulbe chétif.

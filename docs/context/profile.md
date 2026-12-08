@@ -71,18 +71,20 @@ Historique :
   sa propre motivation (3 560 habs) et le rocher (7 400 habs), ne pas déséquiper krazyKlick.
 - IA : même `ai/main.leek` (générique).
 
-## Puces en réserve (2026-12-08, non équipées)
-**Iceberg**, **Éboulement**, motivation (2ᵉ exemplaire), Tranquillisant, Blindage, bulbe chétif.
-Exemplaires possédés en double : rocher, protéines, motivation (un exemplaire = un seul poireau).
+## Puces en réserve (2026-12-08, après rééquipement)
+Dans l'inventaire : étincelle, rocher, une puce éclair/choc, glace, motivation, Blindage, Tranquillisant,
+bulbe chétif. Exemplaires en double : rocher, protéines, motivation (un exemplaire = un seul poireau).
 
-## Inventaire (2026-11-30, capture)
-Ressources : écrous 26, briques 31, glaçons 30, cailloux 33, rochers 38, branches 26, sable 6, jus de poireau 5,
-eau de mer 7, plaques de métal 8, clés de 12 mm 7, lierre 4, feuilles 4, fleurs 4, carottes 7, noix de coco 3,
-pommes de pin 4, crâne 2, flocons 3, champignons 3, cônes 3, rose des sables 1.
-**Potions de restat : 3** (fioles arc-en-ciel).
-Craftable tout de suite : ressort, RAM, pomme, noyau XN.a-56 (sable tout juste suffisant).
-Manque : plaque de fer (−19 briques, −14 écrous), Orange (−4 feuilles, −2 carottes, −2 pommes),
-Morus (chair d'aubergine), Limbani (statuettes, aragonite, 16 carottes).
+## Inventaire (2026-12-08, capture ; icônes identifiées grâce aux recettes)
+Ressources : glaçons 99, briques 96, rochers 92, cailloux 74, branches 63, gâteaux 62, écrous 50,
+lierre 13, houx 24, eau de mer 18, carottes 16, plaques de métal 12, sable 22, jus de poireau 11, sel 11,
+clés de 12 mm 11, fleurs 11, feuilles 9, crânes 7, flocons 6, pommes de pin 6, noix de coco 5, statuettes 5,
+aragonite 5, champignons 4, cônes 4, amazonite 2, rose des sables 2, feuille de poireau 1.
+Absents : topaze, aquamarine (→ pas de Kirabo, Pear, Switch). Potions de restat : 3.
+Craftable tout de suite : **plaque de fer** (30 rochers, 50 briques, 20 cailloux, 40 écrous) et
+**Batterie** (1 sel, 100 habs, 10 écrous, 1 feuille de poireau, 8 jus, 10 briques) : les deux ensemble
+utilisent exactement les 50 écrous. Orange : il manque 1 feuille (8 + 1 par pomme × 2).
+Limbani : il manque 4 statuettes et 2 carottes.
 
 ### 3ᵉ poireau
 - Impossible avant qu'un poireau atteigne le niveau 100.

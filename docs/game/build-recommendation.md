@@ -373,3 +373,10 @@ Iceberg et Éboulement déjà achetés (en réserve). Un exemplaire de puce ne s
   **bouclier** (13 850 habs) à la place de l'**étincelle** quand les habs le permettent.
 - Réserve à revendre ou garder : rocher en trop, glace, Tranquillisant (sans magie : vol de PT faible),
   Blindage (+25–30 PV max pour 5 PT), bulbe chétif.
+
+## Crafts (inventaire du 2026-12-08)
+- **Plaque de fer → krazyKlick** (+50 PV, +40 résistance : 200 → 240, boucliers renforcés).
+- **Batterie → krazyKlick** (+1 PT : 12 PT sans dépenser de capital) → les **50 capital vont en force**.
+  Une seule feuille de poireau : une seule batterie pour l'instant.
+- Les deux utilisent exactement les 50 écrous : la carte mère (+2 RAM, 10 écrous) attendra d'autres écrous.
+- Orange : 1 feuille manquante. Kirabo / Pear : pas de topaze.

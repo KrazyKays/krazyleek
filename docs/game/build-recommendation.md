@@ -317,3 +317,48 @@ par niveau ; KrazyKeel ≈ 16 par victoire au niv. 1, 74 XP pour le niv. 2 (≈ 
 - À venir : Armure (74, bouclier 25 sur 4 tours, 6 PT : non) ; Épée (75, corps à corps : non) ;
   **Éboulement (77, 97 770 habs, ≈ 173 dégâts, 34,6/PT, portée 5–7) → remplace le rocher** ;
   Kirabo (72, composant +100 PV +20 force +30 résistance : topaze manquante) ; Vaccin (80) : non.
+
+## Niveau 100 (krazyKlick, 2026-12-08)
+Stats : 1 497 PV, force 220, résistance 200, PT 11, PM 5, RAM 10, **50 capital**, **3ᵉ emplacement d'arme**.
+Dégâts/PT à force 220 (`tools/unlocks.py`) : Iceberg 39,3 · laser B 35,2 · Stalactite 34,9 · Éboulement 34,6 ·
+laser 27,2 · rocher 24,6 · fusil 24,3 · flamme 24,0.
+
+Achats, par priorité :
+1. **Laser B** (95, 77 490 habs) dans le **3ᵉ emplacement d'arme** : 35/PT (meilleure arme, ≈ +30 % sur le
+   laser), portée 2–8 en ligne, sans recharge, soigne les alliés touchés. Ne coûte pas de RAM.
+2. **Iceberg** (100, 87 330 habs) à la place de la **flamme** : 275 dégâts / 7 PT (39/PT), portée 3–5 en ligne,
+   recharge 3. La flamme est notre pire puce de dégâts (24/PT).
+3. **Éboulement** (77, 97 770 habs) à la place du **rocher** : 34,6/PT contre 24,6, portée 5–7 (complète
+   l'Iceberg 3–5). Recommandé depuis le niv. 70, toujours pas fait.
+   Si une seule place doit rester pour le fusil à pompe (vulnérabilité, 1–5), garder fusil + laser B et
+   retirer le laser simple ; sinon 3 armes : fusil, laser, laser B.
+
+Capital (50) : **12ᵉ PT (35 capital) + 15 force**.
+- 12 PT = Iceberg 7 + Éboulement 5 au même tour (≈ 448 dégâts), ou Stalactite 6 + laser B 5 + 1 PT de
+  changement d'arme : aucun PT perdu, alors qu'à 11 PT il en reste souvent 1–2 inutilisés.
+- Alternative : 50 force (+15,6 % de dégâts). Plus simple, mais n'aide pas à placer les puces chères (7 PT).
+- Vie : 1 497 PV, au-delà du seuil de ~1 300 PV : plus prioritaire.
+- Capital : +5 par niveau ; prochain bonus de +50 au niveau 200.
+
+Composants (3 emplacements libres) : toujours la **plaque de fer** (résistance 200 → les boucliers profitent
+de chaque point), Kirabo (72 : +100 PV, +20 force, +30 résistance, topaze manquante), Orange (58).
+À venir : **Pear** (82 : +2 PT, −400 PV ; 1 topaze, 1 aragonite) et **Advanced Motherboard** (106 : +1 PT,
++3 RAM, +3 cœurs, demande une carte mère). Batterie (47, +1 PT) si le sel tombe.
+
+IA : rien à écrire. Le planificateur compte le changement d'arme (1 PT, `planner.leek:106`) et
+`items.leek` connaît déjà `WEAPON_B_LASER`, `CHIP_ICEBERG`, `CHIP_ROCKFALL` (le soin du laser B n'est pas
+compté dans le choix, seulement ses dégâts). À ignorer : Armure (74), Vaccin (80), Mutation (83),
+Prisme (92, 166 660 habs : à reconsidérer plus tard), Ralentissement (98, entrave PM : code à écrire).
+Prochain palier : Férocité (107), hache (110, corps à corps : non).
+
+3ᵉ poireau : désormais possible. À décider : coût (habs) contre le partage des 50 combats/jour.
+
+## Niveau 47 (KrazyKeel, 2026-12-08)
+1 058 PV, force 120, sagesse 100, PT 10, PM 3, RAM 10, 0 capital.
+- **Stalactite au niveau 50** (54 500 habs, 144 dégâts à force 120, 24/PT, meilleure puce à ce niveau) :
+  mettre les habs de côté, elle remplacera la glace ou le caillou (≈ 14/PT).
+- **Batterie** (47, +1 PT) : à crafter dès qu'on a le sel et la feuille de poireau (10 écrous, 10 briques,
+  8 jus de poireau).
+- Soutien : **Goutte** (56, soin 85 à sagesse 100) en plus du soin ; Solidification (40) si une place se libère.
+- Capital des prochains niveaux : **vie** jusqu'à ~1 300 PV, puis force (force 120 : 2 points/capital jusqu'à +200).
+- Arme : le **laser** (38, 12 120 habs, 18,7/PT à force 120, portée 2–9) peut remplacer le pistolet.

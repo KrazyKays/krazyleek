@@ -1,7 +1,7 @@
 # Profil joueur
 
 > Source de vérité pour adapter les IA. Mettre à jour à chaque changement de build.
-> Dernière mise à jour : 2026-11-26.
+> Dernière mise à jour : 2026-12-08.
 
 ## Éleveur
 - Talent éleveur : 100
@@ -13,7 +13,18 @@
 
 ## Poireaux
 
-### krazyKlick — niveau 71
+### krazyKlick — niveau 100
+
+**Au niveau 100 (capture du 2026-12-08)** : 1 497 PV, force 220, sagesse 40, agilité 40, **résistance 200**,
+fréquence 140, PT 11, PM 5, RAM 10, 1 cœur, **50 capital libre**. Bilan : 549 V / 7 N / 192 D.
+Talent 495 (+182), en baisse depuis le 5 déc. (≈ 655 → 495).
+- Armes **2/3** (3ᵉ emplacement débloqué) : fusil à pompe, laser.
+- Puces 10/10 (lecture des icônes, à confirmer) : rocher, éclair, flamme, Stalactite, bouclier,
+  Solidification, protéines, motivation, Libération, Saut — a priori inchangées depuis le niv. 70.
+- Composants 5/8 : ressort, pomme, RAM, ventilateur, CD.
+- 3ᵉ poireau : **débloqué** (un poireau a atteint le niveau 100).
+
+Historique :
 
 Stats au niveau 51 (après restat, 2026-11-28) :
 
@@ -44,7 +55,14 @@ Stats au niveau 51 (après restat, 2026-11-28) :
   Ancienne IA Python : [`ai/legacy/krazyklick_v0.py`](../../ai/legacy/krazyklick_v0.py)
 - Config cible : voir [`docs/game/build-recommendation.md`](../game/build-recommendation.md)
 
-### KrazyKeel — niveau 14 (créé le 2026-11-27, 10 000 habs)
+### KrazyKeel — niveau 47 (créé le 2026-11-27, 10 000 habs)
+- **Au niveau 47 (capture du 2026-12-08)** : 1 058 PV, force 120, sagesse 100, agilité 40, résistance 0,
+  fréquence 100, PT 10, PM 3, RAM 10, 1 cœur, 0 capital libre. Bilan : 233 V / 1 N / 37 D. Talent 447 (+324).
+- Armes 2/2 : pistolet, mitraillette (à confirmer). Puces 10/10 (icônes, à confirmer) : choc, caillou, glace,
+  rocher, 1 puce de dégâts rouge (goutte ?), soin, casque, protéines, 1 buff bleu, bottes.
+  Composants 3/8 : pomme, ressort, RAM.
+
+Historique :
 - Bilan au 2026-11-30 : 47 victoires, 2 défaites.
 - Stats : 447 PV, force 10, **sagesse 70**, agilité 0, résistance 0, fréquence 100, PT 10, PM 3, RAM 6, 1 cœur.
 - Rôle visé : **soutien / tank** (soins + boucliers). Capital mis en sagesse (et vie) : cohérent avec le build final.

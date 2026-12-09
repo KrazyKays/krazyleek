@@ -130,7 +130,7 @@ function holdOutsideReach(target) {
             closest = entry[0];
             closestDist = d;
         }
-        if (getCellDistance(targetCell, entry[0]) <= foeReach) continue;
+        if (enemyThreatReaches(target, entry[0])) continue; // portée dangereuse ou salve lourde (étincelle)
         if (best == null || d < bestDist) {
             best = entry[0];
             bestDist = d;

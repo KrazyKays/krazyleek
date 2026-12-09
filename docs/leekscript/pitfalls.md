@@ -65,3 +65,7 @@
 - **Différer un plan défensif** n'a de sens que si on peut sortir de sa portée (`canEscape`), sinon boucliers d'abord.
 - **Définitions de portée incohérentes** : « peut-on fuir ? » (portée max) et « faut-il attendre ? » (portée dangereuse)
   doivent utiliser la même mesure, sinon boucliers lancés puis recul (55122139). Voir `enemyThreatReaches`.
+- **`canUseChip` / `canUseWeapon` ne refusent pas une zone qui nous englobe** : éclair (cercle 1) lancé au contact
+  = on se touche soi-même (55599706 : 95 dégâts sur krazyKlick, 7 lancers à 0 dégât). Exclure `distance <= rayon`.
+- **Écarter un objet « faible » par dégâts/PT** oublie qu'il se répète : étincelle 4 lancers/tour × 38 = 150/tour
+  à 220 de force, sans ligne de vue, portée 10 (55599692). Juger aussi la salve totale (`significantSalvo`).

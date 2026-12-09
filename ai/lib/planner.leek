@@ -92,6 +92,9 @@ function reachesTarget(item, isWeapon, data, from, target) {
     if (from == null) return true;
     if (from == getCell()) {
         if (wouldHitAlly(data, from, getCell(target))) return false; // équipe uniquement
+        // Zone qui nous engloberait : canUseChip/canUseWeapon ne le vérifient pas (55599706 : éclair au
+        // contact, 95 dégâts sur nous-mêmes au T21, 0 dégât adverse sur 7 lancers à 1 case).
+        if (getCellDistance(from, getCell(target)) <= areaRadius(data[I_AREA])) return false;
         if (isWeapon) return canUseWeapon(item, target);
         return canUseChip(item, target);
     }
@@ -162,7 +165,23 @@ function enemyHitProfile(enemy) {
 // (PM + portée + zone). Avant : la portée de l'étincelle (10) déclenchait la menace, puis on comptait
 // la rafale du fusil à pompe (portée 5) → Solidification + bouclier lancés à 15 cases (55121641, 55121627).
 function enemyHitProfileAt(enemy, cell) {
-    var dist = cell == null ? 0 : getCellDistance(getCell(enemy), cell);
+    return enemyHitProfileAtDistance(enemy, cell == null ? 0 : getCellDistance(getCell(enemy), cell));
+}
+
+// Dégâts directs totaux qu'il peut nous infliger sur `cell` à son prochain tour (tous objets, étincelle
+// comprise). `margin` : cases ajoutées à la distance (prudence contre les déclenchements à la limite).
+function enemySalvoAt(enemy, cell, margin) {
+    var profile = enemyHitProfileAtDistance(enemy, getCellDistance(getCell(enemy), cell) + margin);
+    return profile[0] * profile[1];
+}
+
+// Salve « qui compte » : au moins 8 % de nos PV max. L'étincelle à 220 de force × 4 lancers ≈ 150/tour
+// (55599692 : KrazyKeel attend 4 tours à 11 cases sous les étincelles, ≈ 600 PV perdus sans riposter).
+function significantSalvo(damage) {
+    return damage >= getTotalLife() * 0.08;
+}
+
+function enemyHitProfileAtDistance(enemy, dist) {
     var mp = getTotalMP(enemy) + jumpReach(enemy); // le saut adverse allonge sa portée (Casipery, 55122115)
     var tp = getTotalTP(enemy);
     var mult = 1 + getStrength(enemy) / 100;

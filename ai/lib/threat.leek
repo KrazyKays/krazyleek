@@ -151,13 +151,17 @@ function enemyCanReach(enemy, cell) {
 // Les boucliers durent plusieurs tours : les lancer « à la limite » les met en recharge pour le vrai contact
 // (55122147 : Solidification + bouclier à 16 cases au T3, plus rien au contact T5–T7, défaite à 142 PV ;
 // 55122139 : idem au T2).
+// Objets « faibles » (étincelle) : comptés quand même si leur salve répétée est lourde (55599692).
 function enemyLikelyAttacks(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + threatRange(enemy, 0.5) - 2;
+    if (getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + threatRange(enemy, 0.5) - 2) return true;
+    return significantSalvo(enemySalvoAt(enemy, cell, 2));
 }
 
 // Portée dangereuse réelle (objets dangereux + saut) : sert à décider si l'on peut se mettre hors d'atteinte.
+// Une case d'où il nous pilonne quand même (étincelle sans ligne de vue, portée 10) n'est pas un abri.
 function enemyThreatReaches(enemy, cell) {
-    return getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + jumpReach(enemy) + threatRange(enemy, 0.5);
+    if (getCellDistance(getCell(enemy), cell) <= getTotalMP(enemy) + jumpReach(enemy) + threatRange(enemy, 0.5)) return true;
+    return significantSalvo(enemySalvoAt(enemy, cell, 0));
 }
 
 // Le combat commence-t-il d'ici un tour ? (pour les buffs de plusieurs tours, ex. motivation)
